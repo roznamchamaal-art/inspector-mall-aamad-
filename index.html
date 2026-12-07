@@ -7652,7 +7652,8 @@ async function pjMakePdf(){
   const recs = (window._pjMatches || []).filter(r => ids.includes(r.id));
   if(!recs.length){ showToast('کوئی فارم منتخب نہیں'); return; }
   const st = document.getElementById('pj_status'), btn = document.getElementById('pj_btn');
-  const viewWas = ['form', 'records', 'settings'].find(v => { const e = document.getElementById('view-' + v); return e && !e.classList.contains('hidden'); }) || 'settings';
+  const viewWas = window._curView || ['home', 'form', 'records', 'settings', 'contacts', 'search'].find(v => { const e = document.getElementById('view-' + v); return e && !e.classList.contains('hidden'); }) || 'home';
+  const _pjP = document.getElementById('pjPanel'), _pjWasOpen = !!(_pjP && _pjP.classList.contains('open'));
   const snap = {d: collectFormData(), id: currentRecordId, dirty: formDirty};
   btn.disabled = true; _tabBusy = true;
   const items = [];
@@ -7676,6 +7677,12 @@ async function pjMakePdf(){
   } finally {
     try{ fillFormData(snap.d); currentRecordId = snap.id; setDirty(snap.dirty); }catch(e){}
     _tabBusy = false; goToView(viewWas); btn.disabled = false; pjCount();
+    /* ڈاؤن لوڈ کے بعد «نقل مقامی جماعت» پینل اسی جگہ کھلا رہے (ترتیبات نہ کھلیں) */
+    if(_pjWasOpen && _pjP){
+      _pjP.classList.add('open');
+      const _b = document.getElementById('pjToggle'); if(_b) _b.classList.add('open');
+      const _hv = document.getElementById('view-home'); if(_hv && _hv.contains(_pjP)) _hv.classList.add('pj-on');
+    }
   }
 }
 
@@ -8032,5 +8039,55 @@ function exportFormExcel(){
 }
 
 </script>
+
+<style id="fix-addr-scroll">
+/* جنرل درخواست: «مکرم و محترم» خانے میں کلک پر بھی الفاظ صاف نظر آئیں */
+#view-form #formtype-gendarkhwast .dk-addr-row .dk-addr,
+#view-form #formtype-gendarkhwast .dk-addr-row .dk-addr:focus,
+#view-form #formtype-gendarkhwast .dk-addr-row .dk-addr:focus-visible,
+#view-form #formtype-gendarkhwast .dk-addr-row .dk-addr:active{
+  color:#fff !important;-webkit-text-fill-color:#fff !important;caret-color:#ffe9b0;
+}
+#view-form #formtype-gendarkhwast .dk-addr-row .dk-addr{background:rgba(255,255,255,.14) !important;}
+#view-form #formtype-gendarkhwast .dk-addr-row .dk-addr:focus,
+#view-form #formtype-gendarkhwast .dk-addr-row .dk-addr:focus-visible{
+  background:rgba(0,0,0,.30) !important;border-bottom:2px solid #ffe9b0 !important;outline:none !important;box-shadow:0 0 0 3px rgba(255,233,176,.35) !important;
+}
+#view-form #formtype-gendarkhwast .dk-addr-row .dk-addr::placeholder{color:#e9c9c9 !important;-webkit-text-fill-color:#e9c9c9;}
+/* نیچے کی پٹیاں ٹاسک بار کے پیچھے نہ چھپیں: سکرین پر نیچے اضافی جگہ */
+@media screen and (min-width:900px){ #view-form{padding-bottom:38vh !important;} }
+</style>
+<script id="fix-scroll-into-view">
+(function(){
+  function bring(el){
+    try{
+      var vf=document.getElementById('view-form');
+      if(!vf||!el||!vf.contains(el)||vf.classList.contains('hidden'))return;
+      var r=el.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
+      // نیچے کے 35% حصے میں (ٹاسک بار کے قریب) یا اوپر بار کے نیچے چھپا ہو تو درمیان میں لے آئیں
+      if(r.bottom>vh*0.65 || r.top<130){
+        el.scrollIntoView({block:'center',behavior:'smooth'});
+      }
+    }catch(e){}
+  }
+  document.addEventListener('focusin',function(e){
+    var el=e.target;
+    if(!el||!el.tagName)return;
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable){ setTimeout(function(){bring(el);},80); }
+  });
+  document.addEventListener('click',function(e){
+    var el=e.target;
+    if(!el||!el.closest)return;
+    var box=el.closest('.dk-foot,.dk-ref,.dk-bottom,.b3-sigs,.footerline,table td,table th,button');
+    if(box){ setTimeout(function(){bring(box);},120); }
+  },true);
+})();
+</script>
+<style id="fix-menu-over-actionbar">
+/* مینو (فارم پُر کریں) کھلے تو وہ نیچے کی بٹن پٹی کے اوپر نظر آئے، بٹن اس کے اوپر نہ آئیں */
+#navwrap #topbar{z-index:90 !important;}
+#navwrap #actionbar{z-index:1 !important;}
+#navwrap #ftdrop{z-index:200 !important;background:#fff !important;opacity:1 !important;}
+</style>
 </body>
 </html>
