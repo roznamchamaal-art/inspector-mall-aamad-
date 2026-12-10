@@ -2660,7 +2660,7 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
               <div class="am-rb" id="am_rb_sadr"></div>
               <div class="addrow-bar"><button type="button" onclick="amRbAdd('am_rb_sadr')">+ خانہ شامل کریں</button></div>
             </div>
-            <div class="am-h">خلاصہ آمد و ترسیل مرکزی چندہ جات سال <input type="text" id="am_sYear" class="am-in am-w0"></div>
+            <div class="am-h">خلاصہ آمد و ترسیل مرکزی چندہ جات سال <input type="text" id="am_sYear" class="am-in am-w0" data-follow="am_cYear"></div>
           <div class="sectionbox am-nobox">
             <div class="tblwrap">
               <table class="mini" id="tbl_amSummary">
@@ -2673,25 +2673,66 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
 
           </div>
 
-          <div class="sectionbox">
-            <span class="tag"><span class="ur">تفصیلِ آمد و ترسیل مرکزی چندہ جات</span><span class="en">Detail: Income & Remittance of Central Chanda</span></span>
-            <div class="headerline">
-              <label><span class="ur">جولائی</span><span class="en">July</span></label><input type="text" id="am_detJulyYear" style="max-width:70px;">
-              <label><span class="ur">تا تاریخ</span><span class="en">To Date</span></label><input type="date" id="am_detToDate">
-            </div>
-            <div class="tblwrap">
+          <div class="sectionbox am-sb">
+<div class="am-h">تفصیل آمد و ترسیل مرکزی چندہ جات سال <input type="text" id="am_dYear" class="am-in am-w0" data-follow="am_cYear"> جولائی <input type="text" id="am_detJulyYear" class="am-in am-w0"> تا تاریخ <input type="date" id="am_detToDate" class="am-in am-date"> جماعت احمدیہ امارت <input type="text" id="am_dAmarat" class="am-in am-w1" data-follow="am_amaratName"></div>
+<div class="tblwrap">
               <table class="mini" id="tbl_amDetail">
                 <colgroup><col style="width:6%"><col style="width:32%"><col style="width:17%"><col style="width:17%"><col style="width:28%"></colgroup>
-                <thead><tr><th><span class="ur">نمبر شمار</span><span class="en">No.</span></th><th><span class="ur">مدات</span><span class="en">Head</span></th><th><span class="ur">وصولی</span><span class="en">Collection</span></th><th><span class="ur">ترسیل</span><span class="en">Remittance</span></th><th><span class="ur">کیفیت</span><span class="en">Remarks</span></th></tr></thead>
+                <thead><tr><th><span class="ur">نمبر شمار</span><span class="en">No.</span></th><th><span class="ur">نام مد</span><span class="en">Head</span></th><th><span class="ur">وصولی</span><span class="en">Collection</span></th><th><span class="ur">ترسیل</span><span class="en">Remittance</span></th><th><span class="ur">کیفیت</span><span class="en">Remarks</span></th></tr></thead>
                 <tbody></tbody>
                 <tfoot><tr><td class="lbl" colspan="2"><span class="ur">میزان</span><span class="en">Total</span></td><td id="am2_sum_wasooli"></td><td id="am2_sum_tarseel"></td><td></td></tr></tfoot>
               </table>
             </div>
             <div class="addrow-bar"><button type="button" onclick="addAmaratDetailRow()"><span class="ur">+ مد شامل کریں </span><span class="en">Add Head</span></button></div>
-          </div>
+</div>
 
-          <div class="sectionbox">
-            <span class="tag"><span class="ur">خلاصہ حسابات مقامی فنڈز</span><span class="en">Summary: Local Fund Accounts</span></span>
+<div class="sectionbox am-sb">
+<div class="am-h">مقامی حسابات (لوکل فنڈ)</div>
+<p class="am-p">مقامی حسابات کا آڈٹ کیا گیا ۔ بلز اخراجات کیش بک اور کھاتہ اخراجات چیک کئے گئے جس کی تفصیل حسب ذیل ہے۔</p>
+<div class="am-h">مد وار لوکل فنڈ</div>
+<p class="am-p">لوکل فنڈ کی آمد و خرچ کا گوشوارہ حسب ذیل ہے۔</p>
+</div>
+
+<div class="sectionbox am-sb">
+<div class="am-h2">مدوار آمد لوکل فنڈ سال <input type="text" id="am_mlYear" class="am-in am-w0" data-follow="am_cYear"></div>
+            <div class="tblwrap">
+              <table class="mini" id="tbl_amLocalHeads">
+                <thead><tr><th><span class="ur">نمبر شمار</span><span class="en">No.</span></th><th><span class="ur">لوکل مدات</span><span class="en">Local Head</span></th><th><span class="ur">رقم</span><span class="en">Amount</span></th></tr></thead>
+                <tbody></tbody>
+                <tfoot><tr><td class="lbl" colspan="2"><span class="ur">میزان</span><span class="en">Total</span></td><td id="am4_sum_raqam"></td></tr></tfoot>
+              </table>
+            </div>
+            <div class="addrow-bar"><button type="button" onclick="addAmaratLocalHeadRow()"><span class="ur">+ مد شامل کریں </span><span class="en">Add Head</span></button></div>
+</div>
+
+<div class="sectionbox am-sb">
+<div class="am-h">حسابات محاسب</div>
+<p class="am-p">محاسب کے دیگر حسابات چیک کئے گئے ۔ کیش بک سے آمد و خرچ مقامی کا آڈٹ کیا گیا ۔</p>
+<div class="am-h">بلز اخراجات</div>
+<p class="am-p">بلز اخراجات چیک کیے گئے اور کیش بک کے ساتھ ان کا موازنہ کیا گیا ۔</p>
+</div>
+
+<div class="sectionbox am-sb">
+<div class="am-h">ماہوار گوشوارہ آمد و خرچ لوکل فنڈ سال <input type="text" id="am_moYear" class="am-in am-w0" data-follow="am_cYear"></div>
+            <div class="tblwrap">
+              <table class="mini" id="tbl_amMonthly">
+                <thead><tr><th><span class="ur">نمبر شمار</span><span class="en">No.</span></th><th><span class="ur">ماہ</span><span class="en">Month</span></th><th><span class="ur">آمد</span><span class="en">Income</span></th><th><span class="ur">خرچ</span><span class="en">Expense</span></th></tr></thead>
+                <tbody></tbody>
+                <tfoot><tr><td class="lbl" colspan="2"><span class="ur">میزان</span><span class="en">Total</span></td><td id="am3_sum_aamad"></td><td id="am3_sum_kharch"></td></tr></tfoot>
+              </table>
+            </div>
+</div>
+
+<div class="sectionbox am-sb">
+<div class="am-h">کھاتہ اخراجات</div>
+<div class="tblwrap"><table class="mini" id="tbl_amKhata">
+<thead><tr><th><span class="ur">نمبر شمار</span><span class="en">No.</span></th><th><span class="ur">مد</span><span class="en">Head</span></th><th><span class="ur">رقم</span><span class="en">Amount</span></th></tr></thead><tbody></tbody>
+<tfoot><tr><td class="lbl" colspan="2"><span class="ur">میزان</span><span class="en">Total</span></td><td id="am6_sum"></td></tr></tfoot></table></div>
+<div class="addrow-bar"><button type="button" onclick="amGenAdd('amKhata')"><span class="ur">+ مد شامل کریں</span><span class="en">Add Row</span></button></div>
+</div>
+
+<div class="sectionbox am-sb">
+<div class="am-h">خلاصہ حسابات مقامی فنڈ سال <input type="text" id="am_lfYear" class="am-in am-w0" data-follow="am_cYear"></div>
             <div class="grid2">
               <div class="fitem"><label><span class="ur">سابقہ بچت</span><span class="en">Previous Savings</span></label><input type="number" step="0.01" id="am_lf_prevSavings" oninput="recalcAmaratLocalFund()"></div>
               <div class="fitem"><label><span class="ur">جولائی تاریخ</span><span class="en">July Date</span></label><input type="text" id="am_lf_julyDate"></div>
@@ -2716,37 +2757,37 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
             </div>
             <div class="longline"><label><span class="ur">تفصیل</span><span class="en">Detail</span></label><input type="text" id="am_lf_detail"></div>
             <table class="am-lf-pt" id="am_lf_printTbl"></table>
-          </div>
+</div>
 
-          <div class="sectionbox">
-            <span class="tag"><span class="ur">ماہوار گوشوارہ آمد و خرچ لوکل فنڈ</span><span class="en">Monthly Statement: Local Fund Income & Expense</span></span>
-            <div class="tblwrap">
-              <table class="mini" id="tbl_amMonthly">
-                <thead><tr><th><span class="ur">نمبر شمار</span><span class="en">No.</span></th><th><span class="ur">ماہ</span><span class="en">Month</span></th><th><span class="ur">آمد</span><span class="en">Income</span></th><th><span class="ur">خرچ</span><span class="en">Expense</span></th></tr></thead>
-                <tbody></tbody>
-                <tfoot><tr><td class="lbl" colspan="2"><span class="ur">میزان</span><span class="en">Total</span></td><td id="am3_sum_aamad"></td><td id="am3_sum_kharch"></td></tr></tfoot>
-              </table>
-            </div>
-          </div>
-
-          <div class="sectionbox">
-            <span class="tag"><span class="ur">مد وار آمد لوکل فنڈ</span><span class="en">Head-wise Local Fund Income</span></span>
-            <div class="tblwrap">
-              <table class="mini" id="tbl_amLocalHeads">
-                <thead><tr><th><span class="ur">نمبر شمار</span><span class="en">No.</span></th><th><span class="ur">لوکل مدات</span><span class="en">Local Head</span></th><th><span class="ur">رقم</span><span class="en">Amount</span></th></tr></thead>
-                <tbody></tbody>
-                <tfoot><tr><td class="lbl" colspan="2"><span class="ur">میزان</span><span class="en">Total</span></td><td id="am4_sum_raqam"></td></tr></tfoot>
-              </table>
-            </div>
-            <div class="addrow-bar"><button type="button" onclick="addAmaratLocalHeadRow()"><span class="ur">+ مد شامل کریں </span><span class="en">Add Head</span></button></div>
-          </div>
-
-          <div class="sectionbox">
-            <span class="tag"><span class="ur">قابل تعمیل امور</span><span class="en">Actionable Matters from Roznamcha</span></span>
+<div class="sectionbox am-sb">
+<div class="am-h">قابل تعمیل امور</div>
             <div id="am_actions_list"></div>
             <div class="addrow-bar"><button type="button" onclick="addAmaratActionRow()"><span class="ur">+ شامل کریں </span><span class="en">Add</span></button></div>
-          </div>
+</div>
 
+<div class="sectionbox am-sb">
+<div class="am-h">قابل وصول قرضہ جات سال <input type="text" id="am_qYear" class="am-in am-w0" data-follow="am_cYear"></div>
+<div class="tblwrap"><table class="mini" id="tbl_amQarz">
+<thead><tr><th><span class="ur">نام</span><span class="en">Name</span></th><th><span class="ur">قرضہ</span><span class="en">Loan</span></th><th class="am-qh">ادائیگی سال <input type="text" id="am_qPayYear" class="am-in am-w0"> <input type="text" id="am_qPayMonth" class="am-in am-w0"> ماہ تک</th><th><span class="ur">بقایا رقم</span><span class="en">Balance</span></th></tr></thead><tbody></tbody>
+<tfoot><tr><td class="lbl"><span class="ur">میزان</span><span class="en">Total</span></td><td id="am7_sum_qarz"></td><td id="am7_sum_ada"></td><td id="am7_sum_baqaya"></td></tr></tfoot></table></div>
+<div class="addrow-bar"><button type="button" onclick="amGenAdd('amQarz')"><span class="ur">+ نام شامل کریں</span><span class="en">Add Row</span></button></div>
+</div>
+
+          <div class="sectionbox am-sb am-tsec">
+<div class="am-h">سٹاک رجسٹر</div>
+<div class="am-tl" id="am_tl_stock"></div>
+<div class="addrow-bar"><button type="button" onclick="amTlAdd('am_tl_stock')"><span class="ur">+ تحریر شامل کریں</span><span class="en">+ Add Line</span></button></div>
+</div>
+<div class="sectionbox am-sb am-tsec">
+<div class="am-h">رجسٹر جائیداد</div>
+<div class="am-tl" id="am_tl_prop"></div>
+<div class="addrow-bar"><button type="button" onclick="amTlAdd('am_tl_prop')"><span class="ur">+ تحریر شامل کریں</span><span class="en">+ Add Line</span></button></div>
+</div>
+<div class="sectionbox am-sb am-tsec">
+<div class="am-h">رجسٹر رسید بکس</div>
+<div class="am-tl" id="am_tl_rbook"></div>
+<div class="addrow-bar"><button type="button" onclick="amTlAdd('am_tl_rbook')"><span class="ur">+ تحریر شامل کریں</span><span class="en">+ Add Line</span></button></div>
+</div>
           <div class="footerline">
             <div class="fitem"><label><span class="ur">دستخط امیر معہ تاریخ</span><span class="en">Ameer's Sign & Date</span></label><input type="text" id="am_ameerSignDate"></div>
             <div class="fitem"><label><span class="ur">دستخط انسپکٹر مال آمد معہ تاریخ</span><span class="en">Finance Inspector's Sign & Date</span></label><input type="text" id="am_inspSignDate"></div>
@@ -3772,9 +3813,9 @@ document.getElementById('c_totalExpense').addEventListener('input', recalcLocalF
    ====================================================================== */
 const AMARAT_SUMMARY_LABELS = ['چندہ عام','حصہ آمد','جلسہ سالانہ','دیگر مدات'];
 const AMARAT_DETAIL_LABELS = [
-  'تزکیۂ اموال','حصۂ آمد','چندہ عام','جلسہ سالانہ','امانت تربیت','تحریکِ جدید','وقفِ جدید','دفتر اطفال',
-  'نگر پارکر','کفالتِ یکصد یتامی','صدقہ','دارالضیافت','بیوت الحمد','نذرانۂ حضور','امدادِ مریضان','امدادِ طلباء',
-  'مریم شادی فنڈ','سیدنا بلال فنڈ','صدقۂ بکرا','امدادِ گندم','اشاعتِ اسلام','انسانی ہمدردی','فطرانہ','عید فنڈ','قیام مرکز'
+  'تزکیہ اموال','حصہ آمد','چندہ عام','جلسہ سالانہ','امانت تربیت','تحریکِ جدید','وقفِ جدید','دفتر اطفال',
+  'نگر پارکر','کفالتِ یکصد یتامی','صدقہ','دارالضیافت','بیوت الحمد','نذرانہ حضور','امدادِ مریضان','امدادِ طلباء',
+  'مریم شادی فنڈ','سیدنا بلال فنڈ','صدقہ بکرا','امدادِ گندم','اشاعتِ اسلام','انسانی ہمدردی','فطرانہ','عید فنڈ','قیام مرکز'
 ];
 /* ===== امارت آڈٹ: رسید بکس کے خانے ===== */
 const AM_RB_DEF={am_rb_amin:2,am_rb_sadr:4};
@@ -3785,9 +3826,34 @@ function amRbAdd(id){const box=document.getElementById(id);box.insertAdjacentHTM
 function amRbDel(b){const box=b.closest('.am-rb');b.closest('.am-rb-cell').remove();amRbCount(box);if(typeof setDirty==='function')setDirty(true);}
 function amRbGet(id){return [...document.querySelectorAll('#'+id+' .am-rb-in')].map(i=>i.value);}
 document.addEventListener('input',function(e){const t=e.target;if(!t||!t.id)return;
-  if(t.id==='am_cYear'){const sy=document.getElementById('am_sYear');if(sy&&sy.dataset.t!=='1')sy.value=t.value;}
-  else if(t.id==='am_sYear'){t.dataset.t=(t.value!==''&&t.value!==(document.getElementById('am_cYear')||{}).value)?'1':'';}
+  document.querySelectorAll('[data-follow="'+t.id+'"]').forEach(el=>{if(el.dataset.t!=='1')el.value=t.value;});
+  if(t.dataset&&t.dataset.follow){const src=document.getElementById(t.dataset.follow);t.dataset.t=(t.value!==''&&src&&t.value!==src.value)?'1':'';}
 });
+function amFollowFix(){document.querySelectorAll('[data-follow]').forEach(el=>{const sr=document.getElementById(el.dataset.follow);if(!sr)return;if(el.value==='')el.value=sr.value;el.dataset.t=(el.value!==''&&el.value!==sr.value)?'1':'';});}
+const AM_FIELDS=['am_dYear','am_dAmarat','am_mlYear','am_moYear','am_lfYear','am_qYear','am_qPayYear','am_qPayMonth'];
+const AM_GEN={
+ amKhata:{tbl:'#tbl_amKhata',def:7,row:()=>'<tr><td class="srno">1</td><td><input type="text" class="am6-madd"></td><td><input type="number" step="0.01" class="am6-raqam" oninput="amGenCalc(\'amKhata\')"></td><td class="delcol"><button type="button" class="rowdel" onclick="amGenDel(this,\'amKhata\')" title="حذف کریں">×</button></td></tr>'},
+ amQarz:{tbl:'#tbl_amQarz',def:5,row:()=>'<tr><td><input type="text" class="am7-naam"></td><td><input type="number" step="0.01" class="am7-qarz" oninput="amGenCalc(\'amQarz\')"></td><td><input type="number" step="0.01" class="am7-ada" oninput="amGenCalc(\'amQarz\')"></td><td><input type="text" class="am7-baqaya" readonly tabindex="-1"></td><td class="delcol"><button type="button" class="rowdel" onclick="amGenDel(this,\'amQarz\')" title="حذف کریں">×</button></td></tr>'}
+};
+function amGenNum(k){document.querySelectorAll(AM_GEN[k].tbl+' tbody tr .srno').forEach((c,i)=>{c.textContent=i+1;});}
+function amGenCalc(k){
+  if(k==='amKhata'){let t=0,any=false;document.querySelectorAll('#tbl_amKhata .am6-raqam').forEach(i=>{if(i.value.trim()!=='')any=true;t+=num(i.value);});document.getElementById('am6_sum').textContent=any?fmt(t):'';}
+  else{let q=0,a=0,any=false;document.querySelectorAll('#tbl_amQarz tbody tr').forEach(tr=>{const qs=tr.querySelector('.am7-qarz').value.trim(),as=tr.querySelector('.am7-ada').value.trim(),b=tr.querySelector('.am7-baqaya');
+    if(qs!==''||as!==''){any=true;b.value=fmt(num(qs)-num(as));}else b.value='';q+=num(qs);a+=num(as);});
+    document.getElementById('am7_sum_qarz').textContent=any?fmt(q):'';document.getElementById('am7_sum_ada').textContent=any?fmt(a):'';document.getElementById('am7_sum_baqaya').textContent=any?fmt(q-a):'';}
+}
+function amGenBuild(k,rows){const g=AM_GEN[k],tb=document.querySelector(g.tbl+' tbody');if(!tb)return;tb.innerHTML='';const n=Math.max(g.def,(rows||[]).length);
+  for(let i=0;i<n;i++)tb.insertAdjacentHTML('beforeend',g.row());if(rows&&rows.length)fillAccountTable(g.tbl,rows);amGenNum(k);amGenCalc(k);}
+function amGenAdd(k){document.querySelector(AM_GEN[k].tbl+' tbody').insertAdjacentHTML('beforeend',AM_GEN[k].row());amGenNum(k);if(typeof setDirty==='function')setDirty(true);}
+function amGenDel(b,k){b.closest('tr').remove();amGenNum(k);amGenCalc(k);if(typeof setDirty==='function')setDirty(true);}
+const AM_TL_DEF={am_tl_stock:['سٹاک رجسٹر چیک کیا گیا ۔'],am_tl_prop:['رجسٹر جائیداد چیک کیا گیا ۔'],am_tl_rbook:['']};
+function amTlRow(v){return '<div class="am-tl-row"><input type="text" class="am-tl-in" value="'+escapeHtml(v||'')+'" placeholder="تحریر درج کریں"><button type="button" class="rowdel" onclick="amTlDel(this)" title="حذف کریں">×</button></div>';}
+function amTlSet(id,arr){const b=document.getElementById(id);if(b)b.innerHTML=(Array.isArray(arr)?arr:AM_TL_DEF[id]).map(amTlRow).join('');}
+function amTlAdd(id){const b=document.getElementById(id);b.insertAdjacentHTML('beforeend',amTlRow(''));b.lastElementChild.querySelector('input').focus();if(typeof setDirty==='function')setDirty(true);}
+function amTlDel(x){x.closest('.am-tl-row').remove();if(typeof setDirty==='function')setDirty(true);}
+function amTlGet(id){return [...document.querySelectorAll('#'+id+' .am-tl-in')].map(i=>i.value);}
+function amExtraCollect(){const o={};AM_FIELDS.forEach(id=>{o[id.replace('am_','')]=val(id);});o.khataRows=collectAccountTable('#tbl_amKhata');o.qarzRows=collectAccountTable('#tbl_amQarz');o.tlStock=amTlGet('am_tl_stock');o.tlProp=amTlGet('am_tl_prop');o.tlRbook=amTlGet('am_tl_rbook');return o;}
+function amExtraFill(am){am=am||{};AM_FIELDS.forEach(id=>setVal(id,am[id.replace('am_','')]));amGenBuild('amKhata',am.khataRows);amGenBuild('amQarz',am.qarzRows);amTlSet('am_tl_stock',am.tlStock);amTlSet('am_tl_prop',am.tlProp);amTlSet('am_tl_rbook',am.tlRbook);amFollowFix();}
 function amDmy(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?(+m[3])+'-'+(+m[2])+'-'+m[1]:(v||'');}
 function amFrontCollect(){return{title:val('am_title'),periodTo:val('am_periodTo'),dFrom:val('am_dFrom'),cYear:val('am_cYear'),sYear:val('am_sYear'),rbAmin:amRbGet('am_rb_amin'),rbSadr:amRbGet('am_rb_sadr')};}
 function amFrontFill(am){am=am||{};setVal('am_title',am.title);setVal('am_periodTo',am.periodTo);setVal('am_dFrom',am.dFrom);setVal('am_cYear',am.cYear);setVal('am_sYear',am.sYear);
@@ -3815,7 +3881,7 @@ function buildAmaratTables(){
   buildAmaratMonthlyTable();
   buildAmaratLocalHeadsTable();
   buildAmaratActionRows();
-  amRbSet('am_rb_amin'); amRbSet('am_rb_sadr');
+  amRbSet('am_rb_amin'); amRbSet('am_rb_sadr'); amGenBuild('amKhata'); amGenBuild('amQarz'); amTlSet('am_tl_stock'); amTlSet('am_tl_prop'); amTlSet('am_tl_rbook');
   recalcAmaratSummary(); recalcAmaratDetail(); recalcAmaratMonthly(); recalcAmaratLocalHeads();
 }
 function amaratDetailRowTemplate(){
@@ -3866,6 +3932,7 @@ function recalcAmaratSummary(){
   document.getElementById('am1_sum_wasooli').textContent = any ? fmt(tw) : '';
   document.getElementById('am1_sum_tarseel').textContent = any ? fmt(tt) : '';
   document.getElementById('am1_sum_qabil').textContent = any ? fmt(tw-tt) : '';
+  { const q=document.getElementById('am1_sum_qabil'); q.classList.toggle('am-zero', any && /^[0.,\s-]*$/.test(q.textContent)); }
 }
 function recalcAmaratDetail(){
   let tw=0, tt=0, any=false;
@@ -4359,7 +4426,7 @@ function collectFormDataCore(){
       lastModified: new Date().toISOString(),
       amarat: {
         amaratName: val('am_amaratName'), julyYear: val('am_julyYear'), toDate: val('am_toDate'),
-        receiptBox: '', ...amFrontCollect(),
+        receiptBox: '', ...amFrontCollect(), ...amExtraCollect(),
         summaryRows: collectAccountTable('#tbl_amSummary'),
         detJulyYear: val('am_detJulyYear'), detToDate: val('am_detToDate'),
         detailRows: collectAccountTable('#tbl_amDetail'),
@@ -4540,7 +4607,7 @@ function fillFormDataCore(data){
     fillAmaratLocalHeadsRows(am.localHeadsRows);
     recalcAmaratLocalHeads();
     fillAmaratActionRows(am.actionItems);
-    setVal('am_ameerSignDate',am.ameerSignDate); setVal('am_inspSignDate',am.inspSignDate);
+    setVal('am_ameerSignDate',am.ameerSignDate); setVal('am_inspSignDate',am.inspSignDate); amExtraFill(am);
 
     updateStatusLine(data);
     document.getElementById('btnDeleteRec').classList.remove('hidden');
@@ -4624,7 +4691,7 @@ function newFormCore(){
     recalcCurrentYear();
     recalcLocalFund();
   } else if(currentFormType==='amaratAudit'){
-    ['am_amaratName','am_julyYear','am_toDate','am_title','am_periodTo','am_dFrom','am_cYear','am_sYear','am_detJulyYear','am_detToDate',
+    ['am_amaratName','am_julyYear','am_toDate','am_title','am_periodTo','am_dFrom','am_cYear','am_sYear','am_detJulyYear','am_detToDate','am_dYear','am_dAmarat','am_mlYear','am_moYear','am_lfYear','am_qYear','am_qPayYear','am_qPayMonth',
      'am_lf_prevSavings','am_lf_julyDate','am_lf_detail','am_ameerSignDate','am_inspSignDate'
     ].forEach(id=>setVal(id,'')); fillAmaratLfExtra([]);
     buildAmaratTables();
@@ -6203,6 +6270,8 @@ function enterPrintMode(){
     const raw = inp.value || '';
     if(window.PRINT_BLANK){
       span.textContent = '';
+    } else if(inp.classList.contains('am1-qabil') && /^[0.,\s-]*$/.test(raw)){
+      span.textContent = '';
     } else if(inp.type==='date' && inp.classList.contains('am-date')){
       span.textContent = amDmy(raw);
     } else if(isFractionField(inp) && raw.includes('/')){
@@ -7779,9 +7848,11 @@ function lmHtml(r){
     tbl_amSummary:{cols:{2:'am1-wasooli',3:'am1-tarseel'}},
     tbl_amDetail:{cols:{2:'am2-wasooli',3:'am2-tarseel'},add:()=>addAmaratDetailRow()},
     tbl_amMonthly:{cols:{2:'am3-aamad',3:'am3-kharch'}},
-    tbl_amLocalHeads:{cols:{1:'am4-madat',2:'am4-raqam'},add:()=>addAmaratLocalHeadRow()}
+    tbl_amLocalHeads:{cols:{1:'am4-madat',2:'am4-raqam'},add:()=>addAmaratLocalHeadRow()},
+    tbl_amKhata:{cols:{1:'am6-madd',2:'am6-raqam'},add:()=>amGenAdd('amKhata')},
+    tbl_amQarz:{cols:{1:'am7-naam',2:'am7-qarz',3:'am7-ada'},add:()=>amGenAdd('amQarz')}
   };
-  const NAME={'am1-wasooli':'وصولی','am1-tarseel':'ترسیل','am2-wasooli':'وصولی','am2-tarseel':'ترسیل','am3-aamad':'آمد','am3-kharch':'خرچ','am4-madat':'لوکل مدات','am4-raqam':'رقم'};
+  const NAME={'am1-wasooli':'وصولی','am1-tarseel':'ترسیل','am2-wasooli':'وصولی','am2-tarseel':'ترسیل','am3-aamad':'آمد','am3-kharch':'خرچ','am4-madat':'لوکل مدات','am4-raqam':'رقم','am6-madd':'مد','am6-raqam':'رقم','am7-naam':'نام','am7-qarz':'قرضہ','am7-ada':'ادائیگی'};
   const rows=id=>[...document.querySelectorAll('#'+id+' tbody tr')];
   window.amColCopy=async function(id,cls){
     const vals=rows(id).map(tr=>{const e=tr.querySelector('.'+cls);return e?e.value:'';});
@@ -8186,6 +8257,64 @@ function exportFormExcel(){
   #formtype-amaratAudit .am-action-no{font-size:0 !important;}
   #formtype-amaratAudit .am-action-no::before{content:counter(amact) "۔";font-size:10.5pt;}
   #formtype-amaratAudit .sectionbox:has(#am_actions_list):not(:has(.am-action-row .print-text:not(:empty))){display:none !important;}
+}
+</style>
+
+<style id="amPagesCss">
+#formtype-amaratAudit{--amf:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Noto Sans Urdu",serif;}
+#formtype-amaratAudit .a4page,#formtype-amaratAudit .a4page :is(input,th,td,label,p,div,span,.lbl,.print-text,.tag){font-family:var(--amf) !important;}
+#formtype-amaratAudit .a4page :is(button,.rowdel,.addrow-bar button){font-family:inherit;}
+/* ہیڈنگ: ڈسپلے میں رنگین، درمیان میں */
+#formtype-amaratAudit .am-h,#formtype-amaratAudit .am-h2{display:table;margin:10px auto 6px;color:#7a1f1f;border-bottom:2px solid #c9a24a;padding:0 10px 2px;text-align:center;max-width:100%;}
+#formtype-amaratAudit .am-front .am-ft{color:#7a1f1f;}
+#formtype-amaratAudit .am-sb .am-p{font-size:19px;line-height:2.4;}
+#formtype-amaratAudit .am-sb .am-h{font-size:21px;}
+#formtype-amaratAudit .am-h2{font-size:20px;}
+#formtype-amaratAudit .am-qh .am-in{width:70px;font-size:.9em;}
+#formtype-amaratAudit .am-zero{}
+@media print{
+  #formtype-amaratAudit .am-h,#formtype-amaratAudit .am-h2{display:block;color:#000;border:none;padding:0;margin:3mm 0 1mm;}
+  #formtype-amaratAudit .am-front .am-ft{color:#000;}
+  #formtype-amaratAudit .am-sb .am-h{font-size:16pt;font-weight:700;line-height:2.1;}
+  #formtype-amaratAudit .am-sb .am-h2{font-size:15.5pt;}
+  #formtype-amaratAudit .am-sb .am-p{font-size:14.5pt;line-height:2.15;margin:0 0 1mm;}
+  #formtype-amaratAudit :is(.am-h,.am-h2,.am-p,.am-qh) .print-text{display:inline-block !important;width:auto !important;min-width:16mm;text-align:center;font-weight:500;border-bottom:1px dotted #000;padding:0 1.5mm;font-size:.95em;}
+  #formtype-amaratAudit :is(.am-h,.am-h2,.am-p,.am-qh) .print-text:not(:empty){border-bottom:none;min-width:0;}
+  #formtype-amaratAudit .am-qh .print-text{min-width:10mm;}
+  /* باقی پیجز کے جدول: صاف، سیاہ، بڑا فونٹ */
+  #formtype-amaratAudit .a4page table.mini{width:100%;border-collapse:collapse;font-size:12pt;}
+  #formtype-amaratAudit .a4page table.mini :is(th,td){border:.3mm solid #000 !important;padding:.8mm 1.5mm;font-size:12pt;line-height:1.45;color:#000;}
+  #formtype-amaratAudit .a4page table.mini th{background:#efefef !important;font-weight:700;}
+  #formtype-amaratAudit .a4page table.mini td{background:#fff !important;}
+  #formtype-amaratAudit .a4page table.mini td .print-text{font-size:12pt;border:none !important;min-width:0;}
+  #formtype-amaratAudit .a4page table.mini tr{break-inside:avoid;page-break-inside:avoid;}
+  #formtype-amaratAudit .am-front table.mini :is(th,td){font-size:14pt;padding:2.2mm 2mm;}
+  #formtype-amaratAudit .am-front table.mini td .print-text{font-size:14pt;}
+  #formtype-amaratAudit #am1_sum_qabil.am-zero{font-size:0 !important;}
+  #formtype-amaratAudit #tbl_amQarz .am7-baqaya{display:none !important;}
+  #formtype-amaratAudit .a4page table.am-lf-pt :is(th,td){font-size:12pt;}
+  #formtype-amaratAudit .sectionbox:has(.am-lf-pt) > .am-h.am-h.am-h.am-h.am-h.am-h{display:block !important;}
+  #formtype-amaratAudit .am-action-row .print-text{font-size:14pt !important;}
+  #formtype-amaratAudit .am-action-row,#formtype-amaratAudit .am-action-no::before{font-size:14pt;}
+  #formtype-amaratAudit .am-action-no::before{font-size:14pt;}
+}
+</style>
+
+<style id="amPages2Css">
+#formtype-amaratAudit .am-tl-row{display:flex;gap:6px;align-items:center;margin:4px 0;}
+#formtype-amaratAudit .am-tl-in{flex:1;font-size:19px;padding:6px 10px;text-align:right;border:1px solid #d8c9a8;border-radius:8px;background:#fffdf8;}
+#formtype-amaratAudit .am-tl-row .rowdel{position:static;flex:none;}
+@media print{
+  #formtype-amaratAudit .am-tl-row .print-text{display:block !important;width:100% !important;text-align:right;font-size:14.5pt;line-height:2.1;border:none !important;}
+  #formtype-amaratAudit .am-tl-row:has(.print-text:empty){display:none !important;}
+  #formtype-amaratAudit .am-tsec:not(:has(.am-tl-row .print-text:not(:empty))){display:none !important;}
+  #formtype-amaratAudit .sectionbox:has(#tbl_amKhata):not(:has(tbody .print-text:not(:empty))){display:none !important;}
+  #formtype-amaratAudit .sectionbox:has(#tbl_amQarz):not(:has(tbody .print-text:not(:empty))){display:none !important;}
+  #formtype-amaratAudit :is(#tbl_amKhata,#tbl_amQarz) tbody tr:not(:has(.print-text:not(:empty))){display:none !important;}
+  #formtype-amaratAudit #tbl_amKhata tbody{counter-reset:amkh;}
+  #formtype-amaratAudit #tbl_amKhata tbody tr:not(:has(.print-text:empty:only-of-type)),#formtype-amaratAudit #tbl_amKhata tbody tr{counter-increment:amkh;}
+  #formtype-amaratAudit #tbl_amKhata .srno{font-size:0 !important;}
+  #formtype-amaratAudit #tbl_amKhata .srno::before{content:counter(amkh);font-size:12pt;}
 }
 </style>
 </body>
