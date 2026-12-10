@@ -2790,6 +2790,7 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
 </div>
           <div class="footerline">
             <div class="fitem"><label><span class="ur">دستخط امیر معہ تاریخ</span><span class="en">Ameer's Sign & Date</span></label><input type="text" id="am_ameerSignDate"></div>
+            <div class="fitem"><label><span class="ur">دستخط سیکرٹری مال معہ تاریخ</span><span class="en">Finance Secretary's Sign & Date</span></label><input type="text" id="am_secSignDate"></div>
             <div class="fitem"><label><span class="ur">دستخط انسپکٹر مال آمد معہ تاریخ</span><span class="en">Finance Inspector's Sign & Date</span></label><input type="text" id="am_inspSignDate"></div>
           </div>
         </div>
@@ -3830,7 +3831,7 @@ document.addEventListener('input',function(e){const t=e.target;if(!t||!t.id)retu
   if(t.dataset&&t.dataset.follow){const src=document.getElementById(t.dataset.follow);t.dataset.t=(t.value!==''&&src&&t.value!==src.value)?'1':'';}
 });
 function amFollowFix(){document.querySelectorAll('[data-follow]').forEach(el=>{const sr=document.getElementById(el.dataset.follow);if(!sr)return;if(el.value==='')el.value=sr.value;el.dataset.t=(el.value!==''&&el.value!==sr.value)?'1':'';});}
-const AM_FIELDS=['am_dYear','am_dAmarat','am_mlYear','am_moYear','am_lfYear','am_qYear','am_qPayYear','am_qPayMonth'];
+const AM_FIELDS=['am_secSignDate','am_dYear','am_dAmarat','am_mlYear','am_moYear','am_lfYear','am_qYear','am_qPayYear','am_qPayMonth'];
 const AM_GEN={
  amKhata:{tbl:'#tbl_amKhata',def:7,row:()=>'<tr><td class="srno">1</td><td><input type="text" class="am6-madd"></td><td><input type="number" step="0.01" class="am6-raqam" oninput="amGenCalc(\'amKhata\')"></td><td class="delcol"><button type="button" class="rowdel" onclick="amGenDel(this,\'amKhata\')" title="حذف کریں">×</button></td></tr>'},
  amQarz:{tbl:'#tbl_amQarz',def:5,row:()=>'<tr><td><input type="text" class="am7-naam"></td><td><input type="number" step="0.01" class="am7-qarz" oninput="amGenCalc(\'amQarz\')"></td><td><input type="number" step="0.01" class="am7-ada" oninput="amGenCalc(\'amQarz\')"></td><td><input type="text" class="am7-baqaya" readonly tabindex="-1"></td><td class="delcol"><button type="button" class="rowdel" onclick="amGenDel(this,\'amQarz\')" title="حذف کریں">×</button></td></tr>'}
@@ -4692,7 +4693,7 @@ function newFormCore(){
     recalcLocalFund();
   } else if(currentFormType==='amaratAudit'){
     ['am_amaratName','am_julyYear','am_toDate','am_title','am_periodTo','am_dFrom','am_cYear','am_sYear','am_detJulyYear','am_detToDate','am_dYear','am_dAmarat','am_mlYear','am_moYear','am_lfYear','am_qYear','am_qPayYear','am_qPayMonth',
-     'am_lf_prevSavings','am_lf_julyDate','am_lf_detail','am_ameerSignDate','am_inspSignDate'
+     'am_lf_prevSavings','am_lf_julyDate','am_lf_detail','am_ameerSignDate','am_secSignDate','am_inspSignDate'
     ].forEach(id=>setVal(id,'')); fillAmaratLfExtra([]);
     buildAmaratTables();
     recalcAmaratSummary();
@@ -5148,10 +5149,21 @@ document.addEventListener('focusin', e=>{
   }
 });
 
+
+/* ---------- رقم کے خانے: «436-» جیسا اندراج بھی لکھا جا سکے ---------- */
+(function(){
+  function conv(el){ if(!el || el.type!=='number' || el.readOnly || el.dataset.numtxt) return; el.dataset.numtxt='1'; el.classList.add('numtxt');
+    el.removeAttribute('min'); el.removeAttribute('max'); el.removeAttribute('step'); el.setAttribute('inputmode','decimal'); el.type='text'; }
+  function scan(root){ if(root.querySelectorAll) root.querySelectorAll('input[type="number"]').forEach(conv); }
+  scan(document);
+  new MutationObserver(ms=>{ ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1){ if(n.matches && n.matches('input[type="number"]')) conv(n); scan(n); } })); }).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('keydown',e=>{ const t=e.target; if(t && t.classList && t.classList.contains('numtxt') && e.key && e.key.length===1 && !e.ctrlKey && !e.metaKey && !e.altKey && !/[0-9.,\-+\/\s۰-۹]/.test(e.key)) e.preventDefault(); },true);
+})();
+
 /* ---------- signatures ---------- */
 const SIG_FIELDS = ['ft1_secSign','ft1_ameerSign','ft1_inspSign','ft2_secSign','ft2_ameerSign','ft2_inspSign',
   'c_inspSignDate','c_sadarSignDate','c_secSignDate','s_travelerSign','s_receivedSign','s_advanceSign',
-  'd_ameerSignDate','d_inspSignDate','am_ameerSignDate','am_inspSignDate','b3_secSign','b3_sadarSign','b3_inspSign'];
+  'd_ameerSignDate','d_inspSignDate','am_ameerSignDate','am_secSignDate','am_inspSignDate','b3_secSign','b3_sadarSign','b3_inspSign'];
 const SIG_EXTRA = [ {key:'dk_sign', anchor:'dk_name'}, {key:'gd_sign', anchor:'gd_name'} ];
 let SIGS = {};
 const sigState = {key:null, cv:null, ctx:null, drawing:false, hasInk:false, last:null, mid:null, dpr:1};
@@ -5172,6 +5184,14 @@ function buildSigWidget(key){
   wrap.querySelector('.sigbtn').setAttribute('aria-label', 'دستخط کریں: ' + sigLabelFor(key));
   return wrap;
 }
+function sigOn(key){ if(window.PRINT_BLANK) return true; if(SIGS['tick:'+key] || SIGS[key]) return true; const e=document.getElementById(key); return !!(e && String(e.value||'').trim()); }
+function sigTickInit(){ SIG_FIELDS.forEach(id=>{ const inp=document.getElementById(id); if(!inp || document.querySelector('.sigtick[data-for="'+id+'"]')) return;
+  const host=inp.closest('.fitem')||inp.parentNode; const lb=document.createElement('label'); lb.className='sigtick'; lb.dataset.for=id;
+  lb.innerHTML='<input type="checkbox"> <span class="ur">☑ پرنٹ میں شامل کریں</span><span class="en">Include in print</span>';
+  lb.querySelector('input').addEventListener('change',e=>{ if(e.target.checked) SIGS['tick:'+id]='data:image/x-tick,1'; else delete SIGS['tick:'+id]; setDirty(true); });
+  host.appendChild(lb); }); sigTickSync(); }
+function sigTickSync(){ document.querySelectorAll('.sigtick').forEach(l=>{ l.querySelector('input').checked=!!SIGS['tick:'+l.dataset.for]; }); }
+function sigTickPrint(){ document.querySelectorAll('.sigtick').forEach(l=>{ const f=l.closest('.fitem'); if(f) f.classList.toggle('sig-off', !sigOn(l.dataset.for)); }); }
 function initSignatureButtons(){
   SIG_FIELDS.forEach(id=>{
     const inp = document.getElementById(id);
@@ -5181,6 +5201,7 @@ function initSignatureButtons(){
     const inp = document.getElementById(x.anchor);
     if(inp && !document.querySelector('.sigwrap[data-sig="' + x.key + '"]')) inp.insertAdjacentElement('beforebegin', buildSigWidget(x.key));
   });
+  sigTickInit();
 }
 function refreshSigWidget(key){
   const wrap = document.querySelector('.sigwrap[data-sig="' + key + '"]');
@@ -5199,12 +5220,13 @@ function setSignature(key, dataUrl, quiet){
   if(!quiet) setDirty(true);
 }
 function collectSignatures(){ const o = {}; Object.keys(SIGS).forEach(k=>{ if(SIGS[k]) o[k] = SIGS[k]; }); return o; }
-function clearSignatures(){ Object.keys(SIGS).forEach(k=>{ delete SIGS[k]; refreshSigWidget(k); }); }
+function clearSignatures(){ Object.keys(SIGS).forEach(k=>{ delete SIGS[k]; refreshSigWidget(k); }); try{sigTickSync();}catch(e){} }
 function applySignatures(obj){
   clearSignatures();
   if(obj && typeof obj === 'object') Object.keys(obj).forEach(k=>{
     if(typeof obj[k] === 'string' && obj[k].indexOf('data:image/') === 0) setSignature(k, obj[k], true);
   });
+  try{sigTickSync();}catch(e){}
 }
 
 function openSignaturePad(key){
@@ -5979,9 +6001,9 @@ function buildAuditPrintSheet(){
     '</div>' +
     '<div class="ap-row ap-text ap-two">' + apL('کیا چندہ جات کی رقم یا لوکل فنڈ کی رقم میں سے کوئی رقم ذاتی مصرف میں تو نہیں ہے۔ اگر ہو تو تفصیل۔ نیز کوئی قرض دیا گیا ہو تو پشت پر اس کی تفصیل درج کی جائے۔') + (personal ? '<span class="ap-val">' + escapeHtml(personal) + '</span>' : '') + '</div>' +
     '<div class="ap-row ap-sigs">' +
-      '<div class="ap-sb">' + apSig('c_inspSignDate') + apL('دستخط انسپکٹر مع تاریخ :') + apF(v('c_inspSignDate')) + '</div>' +
-      '<div class="ap-sb">' + apSig('c_sadarSignDate') + apL('دستخط صدر جماعت مع تاریخ :') + apF(v('c_sadarSignDate')) + '</div>' +
-      '<div class="ap-sb">' + apSig('c_secSignDate') + apL('دستخط سیکرٹری مال مع تاریخ :') + apF(v('c_secSignDate')) + '</div>' +
+      (sigOn('c_inspSignDate') ? '<div class="ap-sb">' + apSig('c_inspSignDate') + apL('دستخط انسپکٹر مع تاریخ :') + apF(v('c_inspSignDate')) + '</div>' : '<div class="ap-sb"></div>') +
+      (sigOn('c_sadarSignDate') ? '<div class="ap-sb">' + apSig('c_sadarSignDate') + apL('دستخط صدر جماعت مع تاریخ :') + apF(v('c_sadarSignDate')) + '</div>' : '<div class="ap-sb"></div>') +
+      (sigOn('c_secSignDate') ? '<div class="ap-sb">' + apSig('c_secSignDate') + apL('دستخط سیکرٹری مال مع تاریخ :') + apF(v('c_secSignDate')) + '</div>' : '<div class="ap-sb"></div>') +
     '</div>' +
     '<div class="ap-row ap-phones">' +
       '<div class="ap-sb">' + apL('فون نمبر :') + apF(v('c_phone1')) + '</div>' +
@@ -6167,7 +6189,7 @@ function bpFoot(set){
   const v = id => apVal(id);
   // continuation pages: use their own footer entries when filled, otherwise repeat page-1 signatures / phones
   const key = suf => (set === 'ft1' || apVal('ft2' + suf) || (!window.PRINT_BLANK && SIGS['ft2' + suf])) ? set + suf : 'ft1' + suf;
-  const sb = (label, suf, withSig) => { const k = key(suf); return '<div class="ap-sb">' + (withSig ? apSig(k) : '') + '<span class="ap-l">' + label + '</span><span class="ap-f">' + escapeHtml(v(k)) + '</span></div>'; };
+  const sb = (label, suf, withSig) => { const k = key(suf); if(withSig && !sigOn(k)) return '<div class="ap-sb"></div>'; return '<div class="ap-sb">' + (withSig ? apSig(k) : '') + '<span class="ap-l">' + label + '</span><span class="ap-f">' + escapeHtml(v(k)) + '</span></div>'; };
   return '<div class="bp-foot">' +
     '<div class="ap-row bp-sig">' + sb('دستخط سیکرٹری مال معہ تاریخ', '_secSign', true) + sb('دستخط امیر/صدر جماعت معہ تاریخ', '_ameerSign', true) + sb('دستخط انسپکٹر مال معہ تاریخ', '_inspSign', true) + '</div>' +
     '<div class="ap-row bp-ph">' + sb('فون نمبر', '_secPhone', false) + sb('فون نمبر', '_ameerPhone', false) + '<div class="ap-sb"></div>' + '</div></div>';
@@ -6262,6 +6284,7 @@ function unwrapLetterAfterPrint(){
 }
 function enterPrintMode(){
   if(document.body.classList.contains('printing-mode')) return; // already applied — avoid duplicate spans
+  try{ sigTickPrint(); }catch(e){}
   applyPrintPageStyle();
   try{ dkrSync('dk'); dkrSync('gd'); }catch(e){}
   document.querySelectorAll('#appwrap input, #appwrap textarea.dk-name').forEach(inp=>{
@@ -6728,7 +6751,7 @@ function buildSafarPrintSheets(){
     html+='<section class="sg-sheet"><div class="sg-title"><span>بل سفر خرچ</span></div>'+
       '<div class="sg-hd">'+H(1.7,'منجانب',v('s_manjanib'))+H(23,'از تاریخ',d('s_fromDate'))+H(34.7,'تا تاریخ',d('s_toDate'))+H(55,'بابت دورہ سفر علاقہ/مقام',v('s_tourArea'))+H(79.4,'تاریخ روانگی بل ہذا',d('s_billDate'))+'</div>'+
       '<table class="sg-t">'+cg+thead+'<tbody>'+body+'</tbody></table>'+
-      '<div class="sg-ft">'+F(1.7,'دستخط سفر کنندہ',v('s_travelerSign'))+F(22.5,'مبلغ',v('s_amtReceived'))+F(37.4,'وصول پائے۔ دستخط معہ تاریخ',v('s_receivedSign'))+F(59.8,'مبلغ',v('s_amtAdvance'))+F(70.4,'پیشگی میں وضع ہوئے۔ دستخط محرر',v('s_advanceSign'))+'</div></section>';
+      '<div class="sg-ft">'+(sigOn('s_travelerSign')?F(1.7,'دستخط سفر کنندہ',v('s_travelerSign')):'')+F(22.5,'مبلغ',v('s_amtReceived'))+(sigOn('s_receivedSign')?F(37.4,'وصول پائے۔ دستخط معہ تاریخ',v('s_receivedSign')):'')+F(59.8,'مبلغ',v('s_amtAdvance'))+(sigOn('s_advanceSign')?F(70.4,'پیشگی میں وضع ہوئے۔ دستخط محرر',v('s_advanceSign')):'')+'</div></section>';
   }
   const wrap=document.createElement('div'); wrap.id='sfPrintSheet'; wrap.innerHTML=html;
   (document.getElementById('view-form')||document.body).appendChild(wrap);
@@ -6766,7 +6789,7 @@ function buildDistrictPrintSheet(){
     dtRow('۶۔ باقی رقم کس طرح محفوظ کی گئی ہے','d_howSafe')+dtRow('۷۔ بینک کا نام بمعہ اکاؤنٹ نمبر','d_bankName')+
     dtRow('۸۔ مشترکہ اکاؤنٹ کے عہدیداران کے نام','d_jointAccountNames')+dtRow('۹۔ پیشگی اور قرض کی اسم وار تفصیل','d_advanceLoanDetail1')+
     dtRow('','d_advanceLoanDetail2')+dtRow('','d_advanceLoanDetail3')+
-    '<div class="dt-sig dt-2">'+dtRow('دستخط امیر ضلع معہ تاریخ','d_ameerSignDate')+dtRow('دستخط انسپکٹر مال آمد معہ تاریخ','d_inspSignDate')+'</div></section>';
+    '<div class="dt-sig dt-2">'+(sigOn('d_ameerSignDate')?dtRow('دستخط امیر ضلع معہ تاریخ','d_ameerSignDate'):'<div class="dt-row"></div>')+(sigOn('d_inspSignDate')?dtRow('دستخط انسپکٹر مال آمد معہ تاریخ','d_inspSignDate'):'<div class="dt-row"></div>')+'</div></section>';
   const wrap=document.createElement('div'); wrap.id='dtPrintSheet'; wrap.innerHTML=html;
   (document.getElementById('view-form')||document.body).appendChild(wrap);
   document.body.classList.add('dt-printing');
@@ -7243,7 +7266,7 @@ function b3Sheet(first, rows, startNo, opt){
   t += '<tr class="tot"><td></td><td>میزان</td><td></td><td></td><td>' + escapeHtml(ps.a) + '</td><td>' + escapeHtml(ps.j) + '</td></tr>';
   if(opt.grand){ const g = b3Sums(opt.grand); t += '<tr class="grand"><td></td><td>تمام صفحات کا میزان</td><td></td><td></td><td>' + escapeHtml(g.a) + '</td><td>' + escapeHtml(g.j) + '</td></tr>'; }
   t += '</tbody></table>';
-  const sg = (l, id) => '<div class="b3-sg">' + apSig(id) + '<span class="l">' + l + '</span><span class="f">' + escapeHtml(v(id)) + '</span></div>';
+  const sg = (l, id) => !sigOn(id) ? '<div class="b3-sg"></div>' : '<div class="b3-sg">' + apSig(id) + '<span class="l">' + l + '</span><span class="f">' + escapeHtml(v(id)) + '</span></div>';
   const head = first ? '<div class="b3-head"><div class="b3-ttl">فہرست بقایا داران 30 جون ' + ey + 'ء</div>' +
     fr([['جماعت احمدیہ', 'b3_jamaat'], ['ضلع', 'b3_zila']]) + fr([['امیر/صدر معہ فون نمبر', 'b3_ameer'], ['سیکرٹری مال معہ فون نمبر', 'b3_sec']]) +
     '<div class="b3-ins"><b>ہدایات:</b> <span class="it">1۔ جماعتی ذیلی تنظیموں کے کارکن اگر بقایا دار ہوں تو ان کے عہدہ داران کے ساتھ ان کا عہدہ بھی لکھا جائے۔</span> ' +
@@ -7360,7 +7383,7 @@ b3SyncYear();
     let n=0;
     vals.forEach((v,r)=>{
       const tr=tb.children[r]; const e=tr&&cellInput(tr,i); if(!e||e.readOnly) return;
-      let x=v.trim(); if(e.type==='number'){ x=x.replace(/[,\s]/g,''); if(x!=='' && isNaN(parseFloat(x))) return; }
+      let x=v.trim(); if(e.type==='number'||e.classList.contains('numtxt')){ x=x.replace(/[,\s]/g,''); if(x!=='' && isNaN(parseFloat(x))) return; }
       e.value=x; e.dispatchEvent(new Event('input',{bubbles:true})); if(x!=='') n++;
     });
     showToast(n+' قطاروں میں کالم '+(i+1-T[key].first)+' پیسٹ ہو گیا ✓');
@@ -7874,7 +7897,7 @@ function lmHtml(r){
     vals.forEach((v,r)=>{
       const e=tr[r]&&tr[r].querySelector('.'+cls); if(!e||e.readOnly) return;
       let x=v.trim();
-      if(e.type==='number'){ x=x.replace(/[,\s]/g,''); if(x!==''&&isNaN(parseFloat(x))) return; }
+      if(e.type==='number'||e.classList.contains('numtxt')){ x=x.replace(/[,\s]/g,''); if(x!==''&&isNaN(parseFloat(x))) return; }
       e.value=x; e.dispatchEvent(new Event('input',{bubbles:true})); if(x!=='') n++;
     });
     if(typeof setDirty==='function') setDirty(true);
@@ -8315,6 +8338,18 @@ function exportFormExcel(){
   #formtype-amaratAudit #tbl_amKhata tbody tr:not(:has(.print-text:empty:only-of-type)),#formtype-amaratAudit #tbl_amKhata tbody tr{counter-increment:amkh;}
   #formtype-amaratAudit #tbl_amKhata .srno{font-size:0 !important;}
   #formtype-amaratAudit #tbl_amKhata .srno::before{content:counter(amkh);font-size:12pt;}
+}
+</style>
+
+<style id="amSigCss">
+.sigtick{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#7a1f1f;margin-top:5px;cursor:pointer;font-weight:600;}
+.footerline .sigtick input,.b3-sigs .sigtick input,.fitem .sigtick input{width:auto !important;min-height:0 !important;height:auto !important;padding:0 !important;margin:0;}
+input.numtxt{direction:ltr;}
+@media screen and (max-width:820px){table.datatable td input.numtxt{min-width:88px;}}
+@media print{
+  .sigtick{display:none !important;}
+  .fitem.sig-off{visibility:hidden !important;}
+  input.numtxt + .print-text{direction:ltr !important;unicode-bidi:isolate;}
 }
 </style>
 </body>
