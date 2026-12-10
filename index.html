@@ -3814,7 +3814,7 @@ document.getElementById('c_totalExpense').addEventListener('input', recalcLocalF
    ====================================================================== */
 const AMARAT_SUMMARY_LABELS = ['چندہ عام','حصہ آمد','جلسہ سالانہ','دیگر مدات'];
 const AMARAT_DETAIL_LABELS = [
-  'تزکیہ اموال','حصہ آمد','چندہ عام','جلسہ سالانہ','امانت تربیت','تحریکِ جدید','وقفِ جدید','دفتر اطفال',
+  'تزکیہ اموال','حصہ آمد','چندہ عام','جلسہ سالانہ','امانت تربیت','حصہ جائیداد','اعلان وصیت','شرط اول','تحریکِ جدید','وقفِ جدید','دفتر اطفال',
   'نگر پارکر','کفالتِ یکصد یتامی','صدقہ','دارالضیافت','بیوت الحمد','نذرانہ حضور','امدادِ مریضان','امدادِ طلباء',
   'مریم شادی فنڈ','سیدنا بلال فنڈ','صدقہ بکرا','امدادِ گندم','اشاعتِ اسلام','انسانی ہمدردی','فطرانہ','عید فنڈ','قیام مرکز'
 ];
@@ -5184,8 +5184,8 @@ function buildSigWidget(key){
   wrap.querySelector('.sigbtn').setAttribute('aria-label', 'دستخط کریں: ' + sigLabelFor(key));
   return wrap;
 }
-function sigOn(key){ if(window.PRINT_BLANK) return true; if(SIGS['tick:'+key] || SIGS[key]) return true; const e=document.getElementById(key); return !!(e && String(e.value||'').trim()); }
-function sigTickInit(){ SIG_FIELDS.forEach(id=>{ const inp=document.getElementById(id); if(!inp || document.querySelector('.sigtick[data-for="'+id+'"]')) return;
+function sigOn(key){ if(!/^am_/.test(key)) return true; if(window.PRINT_BLANK) return true; if(SIGS['tick:'+key] || SIGS[key]) return true; const e=document.getElementById(key); return !!(e && String(e.value||'').trim()); }
+function sigTickInit(){ SIG_FIELDS.forEach(id=>{ if(id.indexOf('am_')!==0) return; const inp=document.getElementById(id); if(!inp || document.querySelector('.sigtick[data-for="'+id+'"]')) return;
   const host=inp.closest('.fitem')||inp.parentNode; const lb=document.createElement('label'); lb.className='sigtick'; lb.dataset.for=id;
   lb.innerHTML='<input type="checkbox"> <span class="ur">☑ پرنٹ میں شامل کریں</span><span class="en">Include in print</span>';
   lb.querySelector('input').addEventListener('change',e=>{ if(e.target.checked) SIGS['tick:'+id]='data:image/x-tick,1'; else delete SIGS['tick:'+id]; setDirty(true); });
@@ -8350,6 +8350,13 @@ input.numtxt{direction:ltr;}
   .sigtick{display:none !important;}
   .fitem.sig-off{visibility:hidden !important;}
   input.numtxt + .print-text{direction:ltr !important;unicode-bidi:isolate;}
+}
+</style>
+
+<style id="amSigCss2">
+@media print{
+  #formtype-amaratAudit .footerline .print-text,#formtype-amaratAudit .footerline .fitem *{border-bottom:none !important;border:none !important;}
+  #formtype-amaratAudit .footerline{border-top:none !important;}
 }
 </style>
 </body>
