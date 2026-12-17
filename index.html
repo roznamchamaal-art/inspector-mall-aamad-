@@ -2604,7 +2604,7 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
               <div class="fitem"><label><span class="ur">عطیات</span><span class="en">Donations</span></label><input type="number" step="0.01" id="d_donations" oninput="recalcDistrictTotals()"></div>
               <div class="fitem"><label><span class="ur">واپسی قرض</span><span class="en">Loan Repayment Received</span></label><input type="number" step="0.01" id="d_loanReturn" oninput="recalcDistrictTotals()"></div>
               <div class="fitem"><label><span class="ur">واپسی پیشگی</span><span class="en">Advance Repayment Received</span></label><input type="number" step="0.01" id="d_advanceReturn" oninput="recalcDistrictTotals()"></div>
-              <div class="fitem"><label><span class="ur">متفرق</span><span class="en">Miscellaneous</span></label><input type="number" step="0.01" id="d_misc" oninput="recalcDistrictTotals()"></div>
+              <div class="fitem"><label><span class="ur clr">متفرق</span><span class="en">Miscellaneous</span></label><input type="number" step="0.01" id="d_misc" oninput="recalcDistrictTotals()"></div>
             </div>
             <div class="miyzan-box" style="background:#eef6ee;margin-top:12px;">
               <span>٣. <span class="ur">میزان کل آمد (خودکار)</span><span class="en">Total Income (Auto)</span></span>
@@ -2631,9 +2631,19 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
             <div class="longline">٦. <label><span class="ur">باقی رقم کس طرح محفوظ کی گئی ہے</span><span class="en">How is the remaining amount kept safe?</span></label><input type="text" id="d_howSafe"></div>
             <div class="longline">٧. <label><span class="ur">بینک کا نام بمعہ اکاؤنٹ نمبر</span><span class="en">Bank Name with Account Number</span></label><input type="text" id="d_bankName"></div>
             <div class="longline">٨. <label><span class="ur">مشترکہ اکاؤنٹ کے عہدیداران کے نام</span><span class="en">Names of Officials on Joint Account</span></label><input type="text" id="d_jointAccountNames"></div>
-            <div class="longline">٩. <label><span class="ur">پیشگی اور قرض کی اسم دار تفصیل</span><span class="en">Named Detail of Advances & Loans</span></label><input type="text" id="d_advanceLoanDetail1"></div>
-            <div class="longline"><input type="text" id="d_advanceLoanDetail2" placeholder="—"></div>
-            <div class="longline"><input type="text" id="d_advanceLoanDetail3" placeholder="—"></div>
+            <div class="longline">٩. <label><span class="ur">پیشگی اور قرض کی اسم وار تفصیل</span><span class="en">Named Detail of Advances & Loans</span></label></div>
+            <div id="d_adv_list"></div>
+            <div class="addrow-bar"><button type="button" onclick="dAdvAdd()"><span class="ur">+ سطر شامل کریں</span><span class="en">+ Add Line</span></button></div>
+
+            <div class="d-acc">
+              <div class="d-acc-title"><span>ضلعی حسابات (سیکرٹری مال ضلع)</span></div>
+              <div class="d-acc-h">چیک شدہ رسید بکس امین:</div>
+              <div class="d-rb" id="d_rb"></div>
+              <div class="addrow-bar"><button type="button" onclick="dRbAdd()"><span class="ur">+ خانہ شامل کریں</span><span class="en">+ Add Box</span></button></div>
+              <div class="d-acc-h dk">قابل ترسیل رقوم:</div>
+              <div id="d_qt_list"></div>
+              <div class="addrow-bar"><button type="button" onclick="dQtAdd()"><span class="ur">+ قطار شامل کریں</span><span class="en">+ Add Line</span></button></div>
+            </div>
           </div>
 
           <div class="footerline">
@@ -2684,6 +2694,11 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
               </table>
             </div>
             <div class="addrow-bar"><button type="button" onclick="addAmaratDetailRow()"><span class="ur">+ مد شامل کریں </span><span class="en">Add Head</span></button></div>
+            <div class="am-tsec am-notes">
+              <div class="am-nl">نوٹ:</div>
+              <div class="am-tl" id="am_tl_dnote"></div>
+              <div class="addrow-bar"><button type="button" onclick="amTlAdd('am_tl_dnote')"><span class="ur">+ نوٹ شامل کریں</span><span class="en">+ Add Note</span></button></div>
+            </div>
 </div>
 
 <div class="sectionbox am-sb">
@@ -2721,6 +2736,7 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
                 <tfoot><tr><td class="lbl" colspan="2"><span class="ur">میزان</span><span class="en">Total</span></td><td id="am3_sum_aamad"></td><td id="am3_sum_kharch"></td></tr></tfoot>
               </table>
             </div>
+            <div class="addrow-bar"><button type="button" onclick="amMonthAdd()"><span class="ur">+ ماہ شامل کریں</span><span class="en">+ Add Month</span></button></div>
 </div>
 
 <div class="sectionbox am-sb">
@@ -2756,6 +2772,8 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
               <span class="val" id="am_lf_extraTotal"></span>
             </div>
             <div class="longline"><label><span class="ur">تفصیل</span><span class="en">Detail</span></label><input type="text" id="am_lf_detail"></div>
+            <div id="am_lf_dextra"></div>
+            <div class="addrow-bar"><button type="button" onclick="amLfdAdd()"><span class="ur">+ تفصیل کا خانہ شامل کریں</span><span class="en">+ Add Detail</span></button></div>
             <table class="am-lf-pt" id="am_lf_printTbl"></table>
 </div>
 
@@ -2790,7 +2808,8 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
 </div>
           <div class="footerline">
             <div class="fitem"><label><span class="ur">دستخط امیر معہ تاریخ</span><span class="en">Ameer's Sign & Date</span></label><input type="text" id="am_ameerSignDate"></div>
-            <div class="fitem"><label><span class="ur">دستخط سیکرٹری مال معہ تاریخ</span><span class="en">Finance Secretary's Sign & Date</span></label><input type="text" id="am_secSignDate"></div>
+            <div class="am-sigcol"><div class="fitem"><label><span class="ur">دستخط سیکرٹری مال معہ تاریخ</span><span class="en">Finance Secretary's Sign & Date</span></label><input type="text" id="am_secSignDate"></div>
+            <div class="fitem"><label><span class="ur">دستخط امین</span><span class="en">Ameen's Sign</span></label><input type="text" id="am_aminSign"></div></div>
             <div class="fitem"><label><span class="ur">دستخط انسپکٹر مال آمد معہ تاریخ</span><span class="en">Finance Inspector's Sign & Date</span></label><input type="text" id="am_inspSignDate"></div>
           </div>
         </div>
@@ -3489,7 +3508,7 @@ function lockApp(){
    3. UTIL
    ====================================================================== */
 function escapeHtml(s){ return (s||'').toString().replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-function num(v){ const n = parseFloat(v); return isNaN(n) ? 0 : n; }
+function num(v){ const t = String(v==null?'':v).replace(/[,\u200e\u200f]/g,'').trim(); if(/^\d+(\.\d+)?\s*[-\u2212]$/.test(t)) return -parseFloat(t); const n = parseFloat(t); return isNaN(n) ? 0 : n; }
 function fmt(n){ return (Math.round(n*100)/100).toString(); }
 function genId(){ return 'REC-' + Date.now() + '-' + Math.random().toString(36).slice(2,7); }
 let _toastTimer = null;
@@ -3831,7 +3850,7 @@ document.addEventListener('input',function(e){const t=e.target;if(!t||!t.id)retu
   if(t.dataset&&t.dataset.follow){const src=document.getElementById(t.dataset.follow);t.dataset.t=(t.value!==''&&src&&t.value!==src.value)?'1':'';}
 });
 function amFollowFix(){document.querySelectorAll('[data-follow]').forEach(el=>{const sr=document.getElementById(el.dataset.follow);if(!sr)return;if(el.value==='')el.value=sr.value;el.dataset.t=(el.value!==''&&el.value!==sr.value)?'1':'';});}
-const AM_FIELDS=['am_secSignDate','am_dYear','am_dAmarat','am_mlYear','am_moYear','am_lfYear','am_qYear','am_qPayYear','am_qPayMonth'];
+const AM_FIELDS=['am_secSignDate','am_aminSign','am_dYear','am_dAmarat','am_mlYear','am_moYear','am_lfYear','am_qYear','am_qPayYear','am_qPayMonth'];
 const AM_GEN={
  amKhata:{tbl:'#tbl_amKhata',def:7,row:()=>'<tr><td class="srno">1</td><td><input type="text" class="am6-madd"></td><td><input type="number" step="0.01" class="am6-raqam" oninput="amGenCalc(\'amKhata\')"></td><td class="delcol"><button type="button" class="rowdel" onclick="amGenDel(this,\'amKhata\')" title="حذف کریں">×</button></td></tr>'},
  amQarz:{tbl:'#tbl_amQarz',def:5,row:()=>'<tr><td><input type="text" class="am7-naam"></td><td><input type="number" step="0.01" class="am7-qarz" oninput="amGenCalc(\'amQarz\')"></td><td><input type="number" step="0.01" class="am7-ada" oninput="amGenCalc(\'amQarz\')"></td><td><input type="text" class="am7-baqaya" readonly tabindex="-1"></td><td class="delcol"><button type="button" class="rowdel" onclick="amGenDel(this,\'amQarz\')" title="حذف کریں">×</button></td></tr>'}
@@ -3847,14 +3866,37 @@ function amGenBuild(k,rows){const g=AM_GEN[k],tb=document.querySelector(g.tbl+' 
   for(let i=0;i<n;i++)tb.insertAdjacentHTML('beforeend',g.row());if(rows&&rows.length)fillAccountTable(g.tbl,rows);amGenNum(k);amGenCalc(k);}
 function amGenAdd(k){document.querySelector(AM_GEN[k].tbl+' tbody').insertAdjacentHTML('beforeend',AM_GEN[k].row());amGenNum(k);if(typeof setDirty==='function')setDirty(true);}
 function amGenDel(b,k){b.closest('tr').remove();amGenNum(k);amGenCalc(k);if(typeof setDirty==='function')setDirty(true);}
-const AM_TL_DEF={am_tl_stock:['سٹاک رجسٹر چیک کیا گیا ۔'],am_tl_prop:['رجسٹر جائیداد چیک کیا گیا ۔'],am_tl_rbook:['']};
+
+/* ===== امارت آڈٹ: خلاصہ مقامی فنڈ — تفصیل کے اضافی خانے ===== */
+function amLfdRow(v){return '<div class="longline am-lfd-row"><input type="text" class="am-lfd-in" value="'+escapeHtml(v||'')+'" placeholder="تفصیل"><button type="button" class="rowdel" onclick="amLfdDel(this)" title="حذف کریں">×</button></div>';}
+function amLfdSet(arr){const b=document.getElementById('am_lf_dextra');if(b)b.innerHTML=(Array.isArray(arr)?arr:[]).map(amLfdRow).join('');}
+function amLfdAdd(){const b=document.getElementById('am_lf_dextra');b.insertAdjacentHTML('beforeend',amLfdRow(''));b.lastElementChild.querySelector('input').focus();if(typeof setDirty==='function')setDirty(true);}
+function amLfdDel(x){x.closest('.am-lfd-row').remove();if(typeof setDirty==='function')setDirty(true);}
+function amLfdGet(){return [...document.querySelectorAll('#am_lf_dextra .am-lfd-in')].map(i=>i.value);}
+/* ===== آڈٹ رپورٹ ضلع: پیشگی/قرض کی تفصیل، رسید بکس امین، قابل ترسیل رقوم ===== */
+function dAdvRow(v){return '<div class="longline d-adv-row"><input type="text" class="d-adv-in" value="'+escapeHtml(v||'')+'" placeholder="—"><button type="button" class="rowdel" onclick="dListDel(this,\'.d-adv-row\')" title="حذف کریں">×</button></div>';}
+function dAdvSet(arr){const b=document.getElementById('d_adv_list');if(b)b.innerHTML=((Array.isArray(arr)&&arr.length)?arr:['','','']).map(dAdvRow).join('');}
+function dAdvAdd(){const b=document.getElementById('d_adv_list');b.insertAdjacentHTML('beforeend',dAdvRow(''));b.lastElementChild.querySelector('input').focus();if(typeof setDirty==='function')setDirty(true);}
+function dAdvGet(){return [...document.querySelectorAll('#d_adv_list .d-adv-in')].map(i=>i.value);}
+function dRbCell(v){return '<div class="d-rb-cell"><input type="text" class="d-rb-in" dir="ltr" value="'+escapeHtml(v||'')+'"><button type="button" class="rowdel" onclick="dListDel(this,\'.d-rb-cell\')" title="حذف کریں">×</button></div>';}
+function dRbSet(arr){const b=document.getElementById('d_rb');if(b)b.innerHTML=(Array.isArray(arr)?arr:['','','','','']).map(dRbCell).join('');}
+function dRbAdd(){const b=document.getElementById('d_rb');b.insertAdjacentHTML('beforeend',dRbCell(''));b.lastElementChild.querySelector('input').focus();if(typeof setDirty==='function')setDirty(true);}
+function dRbGet(){return [...document.querySelectorAll('#d_rb .d-rb-in')].map(i=>i.value);}
+function dQtRow(v){return '<div class="d-qt-row"><input type="text" class="d-qt-in" value="'+escapeHtml(v||'')+'"><button type="button" class="rowdel" onclick="dListDel(this,\'.d-qt-row\')" title="حذف کریں">×</button></div>';}
+function dQtSet(arr){const b=document.getElementById('d_qt_list');if(b)b.innerHTML=(Array.isArray(arr)?arr:['','','','','','']).map(dQtRow).join('');}
+function dQtAdd(){const b=document.getElementById('d_qt_list');b.insertAdjacentHTML('beforeend',dQtRow(''));b.lastElementChild.querySelector('input').focus();if(typeof setDirty==='function')setDirty(true);}
+function dQtGet(){return [...document.querySelectorAll('#d_qt_list .d-qt-in')].map(i=>i.value);}
+function dListDel(x,sel){x.closest(sel).remove();if(typeof setDirty==='function')setDirty(true);}
+document.addEventListener('DOMContentLoaded',function(){dAdvSet();dRbSet();dQtSet();});
+if(document.readyState!=='loading'){dAdvSet();dRbSet();dQtSet();}
+const AM_TL_DEF={am_tl_dnote:[],am_tl_stock:['سٹاک رجسٹر چیک کیا گیا ۔'],am_tl_prop:['رجسٹر جائیداد چیک کیا گیا ۔'],am_tl_rbook:['']};
 function amTlRow(v){return '<div class="am-tl-row"><input type="text" class="am-tl-in" value="'+escapeHtml(v||'')+'" placeholder="تحریر درج کریں"><button type="button" class="rowdel" onclick="amTlDel(this)" title="حذف کریں">×</button></div>';}
 function amTlSet(id,arr){const b=document.getElementById(id);if(b)b.innerHTML=(Array.isArray(arr)?arr:AM_TL_DEF[id]).map(amTlRow).join('');}
 function amTlAdd(id){const b=document.getElementById(id);b.insertAdjacentHTML('beforeend',amTlRow(''));b.lastElementChild.querySelector('input').focus();if(typeof setDirty==='function')setDirty(true);}
 function amTlDel(x){x.closest('.am-tl-row').remove();if(typeof setDirty==='function')setDirty(true);}
 function amTlGet(id){return [...document.querySelectorAll('#'+id+' .am-tl-in')].map(i=>i.value);}
-function amExtraCollect(){const o={};AM_FIELDS.forEach(id=>{o[id.replace('am_','')]=val(id);});o.khataRows=collectAccountTable('#tbl_amKhata');o.qarzRows=collectAccountTable('#tbl_amQarz');o.tlStock=amTlGet('am_tl_stock');o.tlProp=amTlGet('am_tl_prop');o.tlRbook=amTlGet('am_tl_rbook');return o;}
-function amExtraFill(am){am=am||{};AM_FIELDS.forEach(id=>setVal(id,am[id.replace('am_','')]));amGenBuild('amKhata',am.khataRows);amGenBuild('amQarz',am.qarzRows);amTlSet('am_tl_stock',am.tlStock);amTlSet('am_tl_prop',am.tlProp);amTlSet('am_tl_rbook',am.tlRbook);amFollowFix();}
+function amExtraCollect(){const o={};AM_FIELDS.forEach(id=>{o[id.replace('am_','')]=val(id);});o.khataRows=collectAccountTable('#tbl_amKhata');o.qarzRows=collectAccountTable('#tbl_amQarz');o.tlStock=amTlGet('am_tl_stock');o.tlProp=amTlGet('am_tl_prop');o.tlRbook=amTlGet('am_tl_rbook');o.tlDnote=amTlGet('am_tl_dnote');return o;}
+function amExtraFill(am){am=am||{};AM_FIELDS.forEach(id=>setVal(id,am[id.replace('am_','')]));amGenBuild('amKhata',am.khataRows);amGenBuild('amQarz',am.qarzRows);amTlSet('am_tl_stock',am.tlStock);amTlSet('am_tl_prop',am.tlProp);amTlSet('am_tl_rbook',am.tlRbook);amTlSet('am_tl_dnote',am.tlDnote);amFollowFix();}
 function amDmy(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?(+m[3])+'-'+(+m[2])+'-'+m[1]:(v||'');}
 function amFrontCollect(){return{title:val('am_title'),periodTo:val('am_periodTo'),dFrom:val('am_dFrom'),cYear:val('am_cYear'),sYear:val('am_sYear'),rbAmin:amRbGet('am_rb_amin'),rbSadr:amRbGet('am_rb_sadr')};}
 function amFrontFill(am){am=am||{};setVal('am_title',am.title);setVal('am_periodTo',am.periodTo);setVal('am_dFrom',am.dFrom);setVal('am_cYear',am.cYear);setVal('am_sYear',am.sYear);
@@ -3882,16 +3924,16 @@ function buildAmaratTables(){
   buildAmaratMonthlyTable();
   buildAmaratLocalHeadsTable();
   buildAmaratActionRows();
-  amRbSet('am_rb_amin'); amRbSet('am_rb_sadr'); amGenBuild('amKhata'); amGenBuild('amQarz'); amTlSet('am_tl_stock'); amTlSet('am_tl_prop'); amTlSet('am_tl_rbook');
+  amRbSet('am_rb_amin'); amRbSet('am_rb_sadr'); amGenBuild('amKhata'); amGenBuild('amQarz'); amTlSet('am_tl_stock'); amTlSet('am_tl_prop'); amTlSet('am_tl_rbook'); amTlSet('am_tl_dnote');
   recalcAmaratSummary(); recalcAmaratDetail(); recalcAmaratMonthly(); recalcAmaratLocalHeads();
 }
 function amaratDetailRowTemplate(){
   return `
     <tr>
       <td class="srno">1</td>
-      <td class="madd-cell"><input type="text" class="am2-madd"></td>
-      <td><input type="number" step="0.01" class="am2-wasooli" oninput="recalcAmaratDetail()"></td>
-      <td><input type="number" step="0.01" class="am2-tarseel" oninput="recalcAmaratDetail()"></td>
+      <td class="madd-cell"><input type="text" class="am2-madd" oninput="amSyncSummary()"></td>
+      <td><input type="number" step="0.01" class="am2-wasooli" oninput="recalcAmaratDetail();amSyncSummary()"></td>
+      <td><input type="number" step="0.01" class="am2-tarseel" oninput="recalcAmaratDetail();amSyncSummary()"></td>
       <td><input type="text" class="am2-kaifiyat"></td>
       <td class="delcol"><button type="button" class="rowdel" onclick="deleteAmaratDetailRow(this)" title="حذف کریں">×</button></td>
     </tr>`;
@@ -3904,6 +3946,7 @@ function deleteAmaratDetailRow(btn){
   btn.closest('tr').remove();
   renumberAmaratDetail();
   recalcAmaratDetail();
+  amSyncSummary();
 }
 function renumberAmaratDetail(){
   document.querySelectorAll('#tbl_amDetail tbody tr').forEach((tr,i)=>{ tr.querySelector('.srno').textContent = i+1; });
@@ -3921,6 +3964,27 @@ function fillAmaratDetailRows(rows){
     tr.querySelector('.am2-kaifiyat').value = r['am2-kaifiyat']||'';
   });
   renumberAmaratDetail();
+}
+/* تفصیل آمد و ترسیل  ←  خلاصہ آمد و ترسیل (خودکار) */
+function amNormMadd(t){ return String(t||'').replace(/[\s\u200c\u200d\u0654]/g,'').replace(/\u06C2/g,'\u06C1'); }
+function amSyncSummary(){
+  const rows=[...document.querySelectorAll('#tbl_amDetail tbody tr')];
+  const keys={}; AMARAT_SUMMARY_LABELS.forEach((l,i)=>{ keys[amNormMadd(l)]=i; });
+  const acc=AMARAT_SUMMARY_LABELS.map(()=>({w:0,t:0,hw:false,ht:false}));
+  const other=acc.length-1; let any=false;
+  rows.forEach(tr=>{
+    const ws=tr.querySelector('.am2-wasooli').value.trim(), ts=tr.querySelector('.am2-tarseel').value.trim();
+    if(ws===''&&ts==='') return; any=true;
+    let idx=keys[amNormMadd(tr.querySelector('.am2-madd').value)]; if(idx===undefined||idx===other) idx=other;
+    const a=acc[idx]; if(ws!==''){a.w+=num(ws);a.hw=true;} if(ts!==''){a.t+=num(ts);a.ht=true;}
+  });
+  if(!any) return;
+  document.querySelectorAll('#tbl_amSummary tbody tr').forEach((tr,i)=>{
+    const a=acc[i]; if(!a) return;
+    tr.querySelector('.am1-wasooli').value=a.hw?fmt(a.w):'';
+    tr.querySelector('.am1-tarseel').value=a.ht?fmt(a.t):'';
+  });
+  recalcAmaratSummary();
 }
 function recalcAmaratSummary(){
   let tw=0, tt=0, any=false;
@@ -3952,19 +4016,24 @@ const AMARAT_MONTHS = ['جولائی','اگست','ستمبر','اکتوبر','ن
 const AMARAT_LOCALHEADS_ROWS = 7;
 const AMARAT_ACTIONS_ROWS = 10;
 
-function buildAmaratMonthlyTable(){
+function amMonthRowHtml(n,month){
+  return '<tr><td class="lbl srno">'+n+'</td><td><input type="text" class="am3-month" value="'+escapeHtml(month||'')+'" placeholder="ماہ"></td>'+
+    '<td><input type="number" step="0.01" class="am3-aamad" oninput="recalcAmaratMonthly()"></td>'+
+    '<td><input type="number" step="0.01" class="am3-kharch" oninput="recalcAmaratMonthly()"></td>'+
+    '<td class="delcol"><button type="button" class="rowdel" onclick="amMonthDel(this)" title="حذف کریں">×</button></td></tr>';
+}
+function buildAmaratMonthlyTable(rows){
   const tb = document.querySelector('#tbl_amMonthly tbody');
   tb.innerHTML = '';
-  AMARAT_MONTHS.forEach((month,i)=>{
-    tb.insertAdjacentHTML('beforeend', `
-      <tr>
-        <td class="lbl">${i+1}</td>
-        <td class="lbl">${month}</td>
-        <td><input type="number" step="0.01" class="am3-aamad" oninput="recalcAmaratMonthly()"></td>
-        <td><input type="number" step="0.01" class="am3-kharch" oninput="recalcAmaratMonthly()"></td>
-      </tr>`);
-  });
+  const n = (rows && rows.length) ? rows.length : AMARAT_MONTHS.length;
+  for(let i=0;i<n;i++){
+    const sv = rows && rows[i] && rows[i]['am3-month'] !== undefined ? rows[i]['am3-month'] : (AMARAT_MONTHS[i]||'');
+    tb.insertAdjacentHTML('beforeend', amMonthRowHtml(i+1, sv));
+  }
 }
+function amMonthNum(){ document.querySelectorAll('#tbl_amMonthly tbody tr .srno').forEach((c,i)=>{ c.textContent=i+1; }); }
+function amMonthAdd(){ const tb=document.querySelector('#tbl_amMonthly tbody'); tb.insertAdjacentHTML('beforeend', amMonthRowHtml(tb.children.length+1,'')); amMonthNum(); tb.lastElementChild.querySelector('.am3-month').focus(); if(typeof setDirty==='function')setDirty(true); }
+function amMonthDel(b){ b.closest('tr').remove(); amMonthNum(); recalcAmaratMonthly(); if(typeof setDirty==='function')setDirty(true); }
 function recalcAmaratMonthly(){
   let ta=0, tk=0, any=false;
   document.querySelectorAll('#tbl_amMonthly tbody tr').forEach(tr=>{
@@ -3998,9 +4067,12 @@ function amaratLocalHeadRowTemplate(){
 function buildAmaratLocalHeadsTable(){
   const tb = document.querySelector('#tbl_amLocalHeads tbody');
   tb.innerHTML = '';
-  for(let i=0;i<AMARAT_LOCALHEADS_ROWS;i++) tb.insertAdjacentHTML('beforeend', amaratLocalHeadRowTemplate());
+  const n = Math.max(AMARAT_LOCALHEADS_ROWS, AMARAT_LOCALHEADS_DEFAULT.length);
+  for(let i=0;i<n;i++) tb.insertAdjacentHTML('beforeend', amaratLocalHeadRowTemplate());
+  [...tb.children].forEach((tr,i)=>{ tr.querySelector('.am4-madat').value = AMARAT_LOCALHEADS_DEFAULT[i] || ''; });
   renumberAmaratLocalHeads();
 }
+const AMARAT_LOCALHEADS_DEFAULT = ['لوکل فنڈ','گرانٹ مال خرچ','گرانٹ تحریک جدید','گرانٹ وقف جدید','صدقہ مقامی','صدقہ بکرا مقامی'];
 function addAmaratLocalHeadRow(){
   document.querySelector('#tbl_amLocalHeads tbody').insertAdjacentHTML('beforeend', amaratLocalHeadRowTemplate());
   renumberAmaratLocalHeads();
@@ -4360,7 +4432,7 @@ function collectFormDataCore(){
         totalExpenses: document.getElementById('d_totalExpenses').textContent,
         balanceRemaining: document.getElementById('d_balanceRemaining').textContent,
         howSafe: val('d_howSafe'), bankName: val('d_bankName'), jointAccountNames: val('d_jointAccountNames'),
-        advanceLoanDetail1: val('d_advanceLoanDetail1'), advanceLoanDetail2: val('d_advanceLoanDetail2'), advanceLoanDetail3: val('d_advanceLoanDetail3'),
+        advanceLoanDetail1: dAdvGet()[0]||'', advanceLoanDetail2: dAdvGet()[1]||'', advanceLoanDetail3: dAdvGet()[2]||'', advRows: dAdvGet(), rbAmin: dRbGet(), qtLines: dQtGet(),
         ameerSignDate: val('d_ameerSignDate'), inspSignDate: val('d_inspSignDate')
       }
     };
@@ -4436,7 +4508,7 @@ function collectFormDataCore(){
           totalIncome: document.getElementById('am_lf_totalIncome').textContent,
           expenses: document.getElementById('am_lf_expenses').textContent,
           balance: document.getElementById('am_lf_balance').textContent,
-          detail: val('am_lf_detail'),
+          detail: val('am_lf_detail'), detailExtra: amLfdGet(),
           extraRows: collectAmaratLfExtra(),
           monthlyRows: collectAccountTable('#tbl_amMonthly')
         },
@@ -4533,7 +4605,7 @@ function fillFormDataCore(data){
     setVal('d_donations', d.donations); setVal('d_loanReturn', d.loanReturn); setVal('d_advanceReturn', d.advanceReturn); setVal('d_misc', d.misc);
     setVal('d_expReceipts', d.expReceipts); setVal('d_expAdvance', d.expAdvance); setVal('d_expLoans', d.expLoans);
     setVal('d_howSafe', d.howSafe); setVal('d_bankName', d.bankName); setVal('d_jointAccountNames', d.jointAccountNames);
-    setVal('d_advanceLoanDetail1', d.advanceLoanDetail1); setVal('d_advanceLoanDetail2', d.advanceLoanDetail2); setVal('d_advanceLoanDetail3', d.advanceLoanDetail3);
+    dAdvSet(d.advRows || [d.advanceLoanDetail1||'', d.advanceLoanDetail2||'', d.advanceLoanDetail3||'']); dRbSet(d.rbAmin); dQtSet(d.qtLines);
     setVal('d_ameerSignDate', d.ameerSignDate); setVal('d_inspSignDate', d.inspSignDate);
     recalcDistrictTotals();
     updateStatusLine(data);
@@ -4600,8 +4672,8 @@ function fillFormDataCore(data){
     fillAmaratDetailRows(am.detailRows);
     recalcAmaratDetail();
     const lf = am.localFund||{};
-    setVal('am_lf_prevSavings', lf.prevSavings); setVal('am_lf_julyDate', lf.julyDate); setVal('am_lf_detail', lf.detail); fillAmaratLfExtra(lf.extraRows);
-    buildAmaratMonthlyTable();
+    setVal('am_lf_prevSavings', lf.prevSavings); setVal('am_lf_julyDate', lf.julyDate); setVal('am_lf_detail', lf.detail); amLfdSet(lf.detailExtra); fillAmaratLfExtra(lf.extraRows);
+    buildAmaratMonthlyTable(lf.monthlyRows);
     fillAccountTable('#tbl_amMonthly', lf.monthlyRows);
     recalcAmaratMonthly();
     buildAmaratLocalHeadsTable();
@@ -4673,8 +4745,8 @@ function newFormCore(){
     ['d_zilaName','d_ameerZilaName','d_inspectionDate','d_prevInspectionDate',
      'd_prevSavings','d_currentIncome','d_grantMarkaz','d_donations','d_loanReturn','d_advanceReturn','d_misc',
      'd_expReceipts','d_expAdvance','d_expLoans','d_howSafe','d_bankName','d_jointAccountNames',
-     'd_advanceLoanDetail1','d_advanceLoanDetail2','d_advanceLoanDetail3','d_ameerSignDate','d_inspSignDate'
-    ].forEach(id=>setVal(id,''));
+     'd_ameerSignDate','d_inspSignDate'
+    ].forEach(id=>setVal(id,'')); dAdvSet(); dRbSet(); dQtSet();
     recalcDistrictTotals();
   } else if(currentFormType==='safar'){
     setVal('s_manjanib',''); setVal('s_fromDate',''); setVal('s_toDate',''); setVal('s_tourArea',''); setVal('s_billDate','');
@@ -4693,8 +4765,8 @@ function newFormCore(){
     recalcLocalFund();
   } else if(currentFormType==='amaratAudit'){
     ['am_amaratName','am_julyYear','am_toDate','am_title','am_periodTo','am_dFrom','am_cYear','am_sYear','am_detJulyYear','am_detToDate','am_dYear','am_dAmarat','am_mlYear','am_moYear','am_lfYear','am_qYear','am_qPayYear','am_qPayMonth',
-     'am_lf_prevSavings','am_lf_julyDate','am_lf_detail','am_ameerSignDate','am_secSignDate','am_inspSignDate'
-    ].forEach(id=>setVal(id,'')); fillAmaratLfExtra([]);
+     'am_lf_prevSavings','am_lf_julyDate','am_lf_detail','am_ameerSignDate','am_secSignDate','am_aminSign','am_inspSignDate'
+    ].forEach(id=>setVal(id,'')); fillAmaratLfExtra([]); amLfdSet([]);
     buildAmaratTables();
     recalcAmaratSummary();
     recalcAmaratDetail();
@@ -4744,7 +4816,7 @@ async function saveForm(){
   }
   await dbPut(data);
   let _ctMsg='';
-  if(data.formType==='auditaccount'){ try{ if(await ctSync()) _ctMsg=' — جماعت کی تفصیل رابطہ نمبر میں بھی محفوظ ہو گئی'; }catch(e){} }
+  if(['auditaccount','baqaya','baqaya30'].includes(data.formType)){ try{ if(await jamSync()) _ctMsg=' — جماعت کی تفصیل رابطہ نمبر میں بھی محفوظ ہو گئی'; }catch(e){} }
   currentRecordId = data.id;
   setDirty(false);
   updateStatusLine(data);
@@ -5153,17 +5225,19 @@ document.addEventListener('focusin', e=>{
 /* ---------- رقم کے خانے: «436-» جیسا اندراج بھی لکھا جا سکے ---------- */
 (function(){
   function conv(el){ if(!el || el.type!=='number' || el.readOnly || el.dataset.numtxt) return; el.dataset.numtxt='1'; el.classList.add('numtxt');
-    el.removeAttribute('min'); el.removeAttribute('max'); el.removeAttribute('step'); el.setAttribute('inputmode','decimal'); el.type='text'; }
+    el.removeAttribute('min'); el.removeAttribute('max'); el.removeAttribute('step'); if(!(el.closest('#formtype-amaratAudit') || /^c_/.test(el.id||''))) el.setAttribute('inputmode','decimal'); el.type='text'; }
   function scan(root){ if(root.querySelectorAll) root.querySelectorAll('input[type="number"]').forEach(conv); }
   scan(document);
+  try{ const vd=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+    Object.defineProperty(HTMLInputElement.prototype,'value',{configurable:true,enumerable:vd.enumerable,get:vd.get,set:function(v){ if(this.type==='number' && !this.readOnly && !this.dataset.numtxt) conv(this); vd.set.call(this,v); }}); }catch(e){}
   new MutationObserver(ms=>{ ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1){ if(n.matches && n.matches('input[type="number"]')) conv(n); scan(n); } })); }).observe(document.body,{childList:true,subtree:true});
-  document.addEventListener('keydown',e=>{ const t=e.target; if(t && t.classList && t.classList.contains('numtxt') && e.key && e.key.length===1 && !e.ctrlKey && !e.metaKey && !e.altKey && !/[0-9.,\-+\/\s۰-۹]/.test(e.key)) e.preventDefault(); },true);
+  document.addEventListener('keydown',e=>{ const t=e.target; if(t && t.classList && t.classList.contains('numtxt') && !t.closest('#formtype-amaratAudit') && !/^c_/.test(t.id||'') && e.key && e.key.length===1 && !e.ctrlKey && !e.metaKey && !e.altKey && !/[0-9.,\-+\/\s۰-۹]/.test(e.key)) e.preventDefault(); },true);
 })();
 
 /* ---------- signatures ---------- */
 const SIG_FIELDS = ['ft1_secSign','ft1_ameerSign','ft1_inspSign','ft2_secSign','ft2_ameerSign','ft2_inspSign',
   'c_inspSignDate','c_sadarSignDate','c_secSignDate','s_travelerSign','s_receivedSign','s_advanceSign',
-  'd_ameerSignDate','d_inspSignDate','am_ameerSignDate','am_secSignDate','am_inspSignDate','b3_secSign','b3_sadarSign','b3_inspSign'];
+  'd_ameerSignDate','d_inspSignDate','am_ameerSignDate','am_secSignDate','am_aminSign','am_inspSignDate','b3_secSign','b3_sadarSign','b3_inspSign'];
 const SIG_EXTRA = [ {key:'dk_sign', anchor:'dk_name'}, {key:'gd_sign', anchor:'gd_name'} ];
 let SIGS = {};
 const sigState = {key:null, cv:null, ctx:null, drawing:false, hasInk:false, last:null, mid:null, dpr:1};
@@ -5184,6 +5258,10 @@ function buildSigWidget(key){
   wrap.querySelector('.sigbtn').setAttribute('aria-label', 'دستخط کریں: ' + sigLabelFor(key));
   return wrap;
 }
+const AMNEG_RE=/^[-\u2212]\s*\d[\d.,]*$|^\d[\d.,]*\s*[-\u2212]$/;
+function amNeg(t){ t=String(t==null?'':t).replace(/[\u200e\u200f]/g,'').trim(); const m=/^[-\u2212]\s*(\d[\d.,]*)$/.exec(t)||/^(\d[\d.,]*)\s*[-\u2212]$/.exec(t); return m ? '\u200E'+m[1]+'\u2212'+'\u200E' : t; }
+function amNegCells(){ document.querySelectorAll('#formtype-amaratAudit td, #formtype-amaratAudit .val').forEach(e=>{ if(e.children.length) return; const t=e.textContent; if(AMNEG_RE.test(t.trim())){ e.dataset.negorig=t; e.textContent=amNeg(t); } }); }
+function amNegRestore(){ document.querySelectorAll('[data-negorig]').forEach(e=>{ e.textContent=e.dataset.negorig; delete e.dataset.negorig; }); }
 function sigOn(key){ if(!/^am_/.test(key)) return true; if(window.PRINT_BLANK) return true; if(SIGS['tick:'+key] || SIGS[key]) return true; const e=document.getElementById(key); return !!(e && String(e.value||'').trim()); }
 function sigTickInit(){ SIG_FIELDS.forEach(id=>{ if(id.indexOf('am_')!==0) return; const inp=document.getElementById(id); if(!inp || document.querySelector('.sigtick[data-for="'+id+'"]')) return;
   const host=inp.closest('.fitem')||inp.parentNode; const lb=document.createElement('label'); lb.className='sigtick'; lb.dataset.for=id;
@@ -5910,7 +5988,7 @@ function closeModalCustom(){
    AUDIT / ACCOUNT FORM — print sheet that reproduces the paper form
    (same boxes, rows, dotted lines, table columns and spacing; values are filled in)
    ====================================================================== */
-function apVal(id){ if(window.PRINT_BLANK) return ''; const e = document.getElementById(id); return e ? String(e.value || '').trim() : ''; }
+function apVal(id){ if(window.PRINT_BLANK) return ''; const e = document.getElementById(id); const t = e ? String(e.value || '').trim() : ''; return /^c_/.test(id) ? amNeg(t) : t; }
 function apL(t, cls){ return '<span class="ap-l' + (cls ? ' ' + cls : '') + '">' + t + '</span>'; }
 function apF(v, cls){ return '<span class="ap-f' + (cls ? ' ' + cls : '') + '">' + escapeHtml(v || '') + '</span>'; }
 function apDateShort(v){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? (parseInt(m[3],10) + '-' + parseInt(m[2],10) + '-' + m[1].slice(2)) : (v || ''); }
@@ -6285,6 +6363,7 @@ function unwrapLetterAfterPrint(){
 function enterPrintMode(){
   if(document.body.classList.contains('printing-mode')) return; // already applied — avoid duplicate spans
   try{ sigTickPrint(); }catch(e){}
+  try{ amNegCells(); }catch(e){}
   applyPrintPageStyle();
   try{ dkrSync('dk'); dkrSync('gd'); }catch(e){}
   document.querySelectorAll('#appwrap input, #appwrap textarea.dk-name').forEach(inp=>{
@@ -6295,6 +6374,8 @@ function enterPrintMode(){
       span.textContent = '';
     } else if(inp.classList.contains('am1-qabil') && /^[0.,\s-]*$/.test(raw)){
       span.textContent = '';
+    } else if((inp.closest('#formtype-amaratAudit') || /^c_/.test(inp.id||'')) && AMNEG_RE.test(raw.trim())){
+      span.textContent = amNeg(raw);
     } else if(inp.type==='date' && inp.classList.contains('am-date')){
       span.textContent = amDmy(raw);
     } else if(isFractionField(inp) && raw.includes('/')){
@@ -6359,6 +6440,7 @@ function removePrintColgroups(){
   });
 }
 function exitPrintMode(){
+  try{ amNegRestore(); }catch(e){}
   unwrapLetterAfterPrint();
   unwrapPagesAfterPrint();
   removeAuditPrintSheet();
@@ -6771,6 +6853,18 @@ function dtV(id){
   return escapeHtml(sfDate(t));
 }
 function dtRow(label,id,cls){ return '<div class="dt-row '+(cls||'')+'"><span class="dt-l">'+label+'</span><span class="dt-f">'+dtV(id)+'</span></div>'; }
+function dtAdvRows(){
+  const a=window.PRINT_BLANK?['','','']:dAdvGet(); const arr=a.length?a:['','',''];
+  return arr.map((t,i)=>'<div class="dt-row"><span class="dt-l">'+(i===0?'۹۔ پیشگی اور قرض کی اسم وار تفصیل':'')+'</span><span class="dt-f">'+escapeHtml(String(t||'').trim())+'</span></div>').join('');
+}
+function dtAccHtml(){
+  const blank=!!window.PRINT_BLANK, rb=blank?['','','','','']:dRbGet(), qt=blank?['','','','','','']:dQtGet();
+  return '<div class="dt-acc-title"><span>ضلعی حسابات (سیکرٹری مال ضلع)</span></div>'+
+    '<div class="dt-acc-h">چیک شدہ رسید بکس امین:</div>'+
+    (rb.length?'<div class="dt-rb">'+rb.map(x=>'<div class="dt-rbc">'+escapeHtml(String(x||'').trim())+'</div>').join('')+'</div>':'')+
+    '<div class="dt-acc-h dk">قابل ترسیل رقوم:</div>'+
+    '<div class="dt-qt">'+qt.map(x=>'<div class="dt-qtl">'+escapeHtml(String(x||'').trim())+'</div>').join('')+'</div>';
+}
 function buildDistrictPrintSheet(){
   if(currentFormType!=='district') return;
   removeDistrictPrintSheet();
@@ -6781,14 +6875,13 @@ function buildDistrictPrintSheet(){
     '<div class="dt-head"><span>آمد</span></div>'+
     dtRow('۱۔ گزشتہ معائنہ کی بچت','d_prevSavings')+
     dtRow('۲۔ موجودہ معائنہ تک آمد:','d_currentIncome')+
-    dtRow('گرانٹ از مرکز','d_grantMarkaz','dt-sub')+dtRow('عطایا','d_donations','dt-sub')+dtRow('واپسی قرض','d_loanReturn','dt-sub')+dtRow('واپسی پیشگی','d_advanceReturn','dt-sub')+dtRow('متفرق','d_misc','dt-sub')+
+    dtRow('گرانٹ از مرکز','d_grantMarkaz','dt-sub')+dtRow('عطایا','d_donations','dt-sub')+dtRow('واپسی قرض','d_loanReturn','dt-sub')+dtRow('واپسی پیشگی','d_advanceReturn','dt-sub')+dtRow('<span class="dt-clr">متفرق</span>','d_misc','dt-sub')+
     dtRow('۳۔ میزان کل آمد','d_totalIncome','dt-big')+
     '<div class="dt-head"><span>اخراجات</span></div>'+
     dtRow('۱۔ اخراجات بذریعہ رسیدات','d_expReceipts')+dtRow('۲۔ پیشگی رقوم','d_expAdvance')+dtRow('۳۔ قرضہ جات','d_expLoans')+
     dtRow('۴۔ میزان اخراجات','d_totalExpenses','dt-big')+dtRow('۵۔ بقایا رقم','d_balanceRemaining')+
     dtRow('۶۔ باقی رقم کس طرح محفوظ کی گئی ہے','d_howSafe')+dtRow('۷۔ بینک کا نام بمعہ اکاؤنٹ نمبر','d_bankName')+
-    dtRow('۸۔ مشترکہ اکاؤنٹ کے عہدیداران کے نام','d_jointAccountNames')+dtRow('۹۔ پیشگی اور قرض کی اسم وار تفصیل','d_advanceLoanDetail1')+
-    dtRow('','d_advanceLoanDetail2')+dtRow('','d_advanceLoanDetail3')+
+    dtRow('۸۔ مشترکہ اکاؤنٹ کے عہدیداران کے نام','d_jointAccountNames')+dtAdvRows()+dtAccHtml()+
     '<div class="dt-sig dt-2">'+(sigOn('d_ameerSignDate')?dtRow('دستخط امیر ضلع معہ تاریخ','d_ameerSignDate'):'<div class="dt-row"></div>')+(sigOn('d_inspSignDate')?dtRow('دستخط انسپکٹر مال آمد معہ تاریخ','d_inspSignDate'):'<div class="dt-row"></div>')+'</div></section>';
   const wrap=document.createElement('div'); wrap.id='dtPrintSheet'; wrap.innerHTML=html;
   (document.getElementById('view-form')||document.body).appendChild(wrap);
@@ -7256,7 +7349,7 @@ function b3Sheet(first, rows, startNo, opt){
   const ey = escapeHtml(yr);
   const fr = (items) => '<div class="b3-fr">' + items.map(([l, id])=>'<span class="l">' + l + '</span><span class="f">' + escapeHtml(v(id)) + '</span>').join('') + '</div>';
   const cnt = blank ? opt.cap : rows.length, tot = Math.max(cnt, opt.padTo || 0);
-  let t = '<table class="b3-t"><colgroup><col style="width:12mm"><col style="width:62mm"><col style="width:22mm"><col style="width:28mm"><col style="width:37mm"><col style="width:37mm"></colgroup>' +
+  let t = '<table class="b3-t"><colgroup><col style="width:12mm"><col style="width:70mm"><col style="width:22mm"><col style="width:28mm"><col style="width:33mm"><col style="width:33mm"></colgroup>' +
     '<thead><tr><th>نمبر شمار</th><th>نام بقایا دار/ولدیت/زوجیت</th><th>موصی /<br>غیر موصی</th><th>عہدیدار</th><th>30 جون ' + ey + 'ء تک<br>چندہ عام/حصہ آمد کا بقایا</th><th>30 جون ' + ey + 'ء تک<br>چندہ جلسہ سالانہ کا بقایا</th></tr></thead><tbody>';
   for(let i = 0; i < tot; i++){
     const r = (blank || i >= cnt) ? {} : rows[i];
@@ -8014,11 +8107,55 @@ async function ctSync(){const jn=gv('a_jamaat');if(!jn)return;await ctReady();le
   CJ.forEach(([n,p,c,re,role])=>{const nm=gv(n),ph=gv(p)||gv(c);if(!nm&&!ph)return;const x=j.people.find(q=>re(q.role||''));
     if(!x){j.people.push({id:ctUid(),name:nm,role,phone:ph,loc:''});ch=1;}else{if(nm&&x.name!==nm){x.name=nm;ch=1;}if(ph&&x.phone!==ph){x.phone=ph;ch=1;}}});
   if(ch)ctSave();return ch;}
-document.addEventListener('change',async e=>{const id=e.target.id;
-  if(id==='a_jamaat'){await ctFill();}
-  else if(id==='b3_jamaat'){const jn=gv('b3_jamaat');await ctReady();const j=ctFindJ(jn);if(!j)return;const f=(i,v)=>{const el=document.getElementById(i);if(el&&v&&!el.value.trim())el.value=v;},fp=re=>{const x=j.people.find(q=>re(q.role||''));return x?(x.name+(x.phone?' '+x.phone:'')):'';};
-    f('b3_zila',j.district);f('b3_ameer',fp(CJ[0][3]));f('b3_sec',fp(CJ[1][3]));}});
-document.addEventListener('focusin',async e=>{if(e.target.id!=='a_jamaat')return;await ctReady();let d=document.getElementById('dnJL');if(!d){d=document.createElement('datalist');d.id='dnJL';document.body.appendChild(d);e.target.setAttribute('list','dnJL');}d.innerHTML=CT.jamaats.map(j=>'<option value="'+escapeHtml(j.name)+'">').join('');});
+/* ===== جماعت کا نام لکھتے ہی صدر/سیکرٹری مال کے نام اور فون نمبر خود آ جائیں؛ محفوظ کرنے پر رابطہ نمبر خود اپڈیٹ ===== */
+const JAM_FORMS={
+  auditaccount:{j:'a_jamaat',zila:'a_zila',amN:'a_sadarName',amP:['a_sadarPhone','c_phone2'],seN:'a_secName',seP:['a_secPhone','c_phone3']},
+  baqaya:{j:'h_jamaat',zila:'h_zila',amN:'h_ameerName',amP:['ft1_ameerPhone','ft2_ameerPhone'],seN:'h_secName',seP:['ft1_secPhone','ft2_secPhone']},
+  baqaya30:{j:'b3_jamaat',zila:'b3_zila',combined:true,am:'b3_ameer',se:'b3_sec'}
+};
+const JAM_IDS=Object.values(JAM_FORMS).map(c=>c.j);
+function jamSplit(t){ t=String(t||'').trim(); const m=/(\+?\d[\d\-\s]{6,}\d)\s*$/.exec(t); return m?{n:t.slice(0,m.index).replace(/[\s،,\-:]+$/,'').trim(),p:m[1].trim()}:{n:t,p:''}; }
+function jamJoin(n,p){ return ((n||'')+(p?' '+p:'')).trim(); }
+async function jamFromRecords(name){
+  const out={}; const nn=dhNorm(name); if(!nn) return out;
+  let recs=[]; try{ recs=await dbGetAll(); }catch(e){ return out; }
+  recs.sort((x,y)=>String(y.lastModified||'').localeCompare(String(x.lastModified||'')));
+  const take=(k,v)=>{ if(v&&!out[k]) out[k]=String(v).trim(); };
+  for(const r of recs){
+    if(r.formType==='auditaccount'&&r.audit&&dhNorm(r.audit.jamaat)===nn){ const a=r.audit; take('zila',a.zila);take('amN',a.sadarName);take('amP',a.sadarPhone);take('seN',a.secName);take('seP',a.secPhone); }
+    else if(r.formType==='baqaya'&&r.header&&dhNorm(r.header.jamaat)===nn){ const h=r.header,f1=r.footer1||{},f2=r.footer2||{}; take('zila',h.zila);take('amN',h.ameerName);take('seN',h.secName);take('amP',f1.ameerPhone||f2.ameerPhone);take('seP',f1.secPhone||f2.secPhone); }
+    else if(r.formType==='baqaya30'&&r.b30&&dhNorm(r.b30.jamaat)===nn){ const b=r.b30,x=jamSplit(b.ameer),y=jamSplit(b.sec); take('zila',b.zila);take('amN',x.n);take('amP',x.p);take('seN',y.n);take('seP',y.p); }
+  }
+  return out;
+}
+async function jamInfo(name){
+  await ctReady(); const info={}; const j=ctFindJ(name);
+  if(j){ info.zila=j.district||''; const a=j.people.find(q=>CJ[0][3](q.role||'')),b=j.people.find(q=>CJ[1][3](q.role||'')); if(a){info.amN=a.name;info.amP=a.phone;} if(b){info.seN=b.name;info.seP=b.phone;} }
+  const need=['zila','amN','amP','seN','seP'].some(k=>!info[k]);
+  if(need){ const r=await jamFromRecords(name); ['zila','amN','amP','seN','seP'].forEach(k=>{ if(!info[k]&&r[k]) info[k]=r[k]; }); }
+  return info;
+}
+async function jamFill(ft){
+  const cfg=JAM_FORMS[ft]; if(!cfg) return; const jn=gv(cfg.j); if(!jn) return; const info=await jamInfo(jn);
+  const put=(ids,v)=>{ if(!v) return; (Array.isArray(ids)?ids:[ids]).forEach(id=>{ const e=document.getElementById(id); if(e&&(!e.value.trim()||e.dataset.auto==='1')){ e.value=v; e.dataset.auto='1'; e.dispatchEvent(new Event('input',{bubbles:true})); } }); };
+  put(cfg.zila,info.zila);
+  if(cfg.combined){ put(cfg.am,jamJoin(info.amN,info.amP)); put(cfg.se,jamJoin(info.seN,info.seP)); }
+  else { put(cfg.amN,info.amN); put(cfg.amP,info.amP); put(cfg.seN,info.seN); put(cfg.seP,info.seP); }
+}
+async function jamSync(){
+  const ft=(typeof currentFormType!=='undefined')?currentFormType:null; const cfg=JAM_FORMS[ft]; if(!cfg) return 0;
+  const jn=gv(cfg.j); if(!jn) return 0; await ctReady(); let j=ctFindJ(jn),ch=0;
+  if(!j){ j={id:ctUid(),name:jn,district:'',people:[]}; CT.jamaats.push(j); ch=1; }
+  const z=gv(cfg.zila); if(z&&j.district!==z){ j.district=z; ch=1; }
+  const first=(ids)=>ids.map(gv).find(Boolean)||'';
+  const vals=cfg.combined?[jamSplit(gv(cfg.am)),jamSplit(gv(cfg.se))]:[{n:gv(cfg.amN),p:first(cfg.amP)},{n:gv(cfg.seN),p:first(cfg.seP)}];
+  CJ.forEach((c,k)=>{ const re=c[3],role=c[4],nm=vals[k].n,ph=vals[k].p; if(!nm&&!ph) return; const x=j.people.find(q=>re(q.role||''));
+    if(!x){ j.people.push({id:ctUid(),name:nm,role:role,phone:ph,loc:''}); ch=1; } else { if(nm&&x.name!==nm){x.name=nm;ch=1;} if(ph&&x.phone!==ph){x.phone=ph;ch=1;} } });
+  if(ch) ctSave(); return ch;
+}
+document.addEventListener('change',e=>{ const id=e.target.id; if(JAM_IDS.indexOf(id)>=0){ const ft=Object.keys(JAM_FORMS).find(k=>JAM_FORMS[k].j===id); jamFill(ft); } });
+document.addEventListener('input',e=>{ if(e.isTrusted && e.target && e.target.dataset && e.target.dataset.auto) delete e.target.dataset.auto; },true);
+document.addEventListener('focusin',async e=>{ if(JAM_IDS.indexOf(e.target.id)<0) return; await ctReady(); let d=document.getElementById('dnJL'); if(!d){ d=document.createElement('datalist'); d.id='dnJL'; document.body.appendChild(d); } e.target.setAttribute('list','dnJL'); d.innerHTML=CT.jamaats.map(j=>'<option value="'+escapeHtml(j.name)+'">').join(''); });
 /* Enter = اگلے خانے میں */
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing)return;const t=e.target;if(!t.matches||!t.matches('#view-form input:not([type=checkbox]):not([type=button]):not([type=file])'))return;
   const all=[...document.querySelectorAll('#view-form input:not([readonly]):not([type=hidden]):not([type=checkbox]):not([type=file]):not([disabled]),#view-form select')].filter(x=>x.offsetParent);const i=all.indexOf(t);
@@ -8035,8 +8172,8 @@ function amLfFill(){const t=document.getElementById('am_lf_printTbl');if(!t)retu
   const rows=[['سابقہ بچت',v('am_lf_prevSavings')],['جولائی تاریخ',v('am_lf_julyDate')],['میزان آمد',g('am_lf_totalIncome')],['اخراجات',g('am_lf_expenses')],['بقایا',g('am_lf_balance')]];
   document.querySelectorAll('#am_lf_extra .am-lf-xrow').forEach(r=>rows.push([r.querySelector('.am-lfx-label').value,r.querySelector('.am-lfx-amt').value]));
   if(g('am_lf_extraTotal').trim())rows.push(['میزان (بقایا + اضافہ شدہ رقم)',g('am_lf_extraTotal')]);
-  const d=v('am_lf_detail');if(d)rows.push(['تفصیل',d]);
-  t.innerHTML='<thead><tr><th>تفصیل</th><th>رقم</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+escapeHtml(r[0])+'</td><td>'+escapeHtml(r[1])+'</td></tr>').join('')+'</tbody>';}
+  const d=v('am_lf_detail');if(d)rows.push(['تفصیل',d]);document.querySelectorAll('#am_lf_dextra .am-lfd-in').forEach(i=>{if(i.value.trim())rows.push(['تفصیل',i.value.trim()]);});
+  t.innerHTML='<thead><tr><th>تفصیل</th><th>رقم</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+escapeHtml(r[0])+'</td><td>'+escapeHtml(amNeg(r[1]))+'</td></tr>').join('')+'</tbody>';}
 window.addEventListener('beforeprint',amLfFill);matchMedia('print').addEventListener('change',e=>{if(e.matches)amLfFill();});
 
 
@@ -8357,6 +8494,82 @@ input.numtxt{direction:ltr;}
 @media print{
   #formtype-amaratAudit .footerline .print-text,#formtype-amaratAudit .footerline .fitem *{border-bottom:none !important;border:none !important;}
   #formtype-amaratAudit .footerline{border-top:none !important;}
+}
+</style>
+
+<style id="amPages3Css">
+/* واضح حروف: «متفرق»، «انسپکٹر»، «بھجوا» */
+.clr{font-weight:700;font-size:1.12em;-webkit-text-stroke:.35px currentColor;}
+/* امارت آڈٹ: امین کا دستخط سیکرٹری مال کے نیچے */
+#formtype-amaratAudit .am-sigcol{flex:1 1 0;display:flex;flex-direction:column;gap:10px;min-width:0;}
+#formtype-amaratAudit .am-sigcol .fitem{width:100%;}
+#formtype-amaratAudit .am-lfd-row,#formtype-amaratAudit .d-adv-row{display:flex;gap:6px;align-items:center;}
+#formtype-amaratAudit .am-lfd-row input{flex:1;}
+#formtype-district .d-adv-row input{flex:1;}
+#formtype-amaratAudit .am-lfd-row .rowdel,#formtype-district .d-adv-row .rowdel{position:static;flex:none;}
+#formtype-amaratAudit .am3-month{width:100%;border:none;background:transparent;text-align:center;font-family:inherit;font-size:inherit;}
+/* ضلع: ضلعی حسابات */
+#formtype-district .d-acc{margin-top:14px;}
+#formtype-district .d-acc-title{text-align:center;margin:8px 0;}
+#formtype-district .d-acc-title span{display:inline-block;border:1.5px solid #5a7aa8;background:#eaf1fb;padding:4px 22px;font-weight:700;font-size:18px;border-radius:4px;}
+#formtype-district .d-acc-h{font-weight:700;font-size:18px;margin:10px 0 6px;color:#7a1f1f;}
+#formtype-district .d-acc-h.dk{display:inline-block;background:#3a3a3a;color:#fff;padding:2px 10px;}
+#formtype-district .d-rb{display:flex;flex-wrap:wrap;border-top:1.5px solid #333;border-right:1.5px solid #333;}
+#formtype-district .d-rb-cell{position:relative;flex:1 1 110px;min-height:44px;border-left:1.5px solid #333;border-bottom:1.5px solid #333;display:flex;align-items:center;}
+#formtype-district .d-rb-cell input{width:100%;border:none !important;background:transparent !important;text-align:center;font-size:17px;padding:4px 18px !important;}
+#formtype-district .d-rb-cell .rowdel{position:absolute;left:2px;top:2px;width:18px;height:18px;min-height:0;padding:0;font-size:12px;line-height:16px;}
+#formtype-district .d-qt-row{display:flex;gap:6px;align-items:center;}
+#formtype-district .d-qt-row input{flex:1;border:none !important;border-bottom:2px dotted #555 !important;border-radius:0 !important;background:transparent !important;font-size:17px;}
+#formtype-district .d-qt-row .rowdel{position:static;flex:none;}
+@media print{
+  /* فہرست بقایاداران 30 جون: ہیڈنگ، لیبل، ہدایات اور نام کے فونٹ قدرے بڑے */
+  .b3-ttl{font-size:21.5pt !important;}
+  .b3-fr .l{font-size:13.5pt !important;}
+  .b3-fr .f{font-size:12.5pt !important;}
+  .b3-ins{font-size:11pt !important;}
+  .b3-ins b{font-size:13pt !important;font-weight:700;}
+  .b3-t td.nm{font-size:11pt !important;font-weight:700;line-height:1.35;}
+  /* انسپکٹر رپورٹ/بقایا فارم: دستخط اور سوالات کے الفاظ واضح */
+  .ap-sb .ap-l{font-size:11pt !important;-webkit-text-stroke:.14mm #000;}
+  .ap-qp .ap-l{font-size:10.6pt !important;-webkit-text-stroke:.14mm #000;}
+  .b3-sg .l,.dt-l{-webkit-text-stroke:.1mm #000;}
+  /* ضلع */
+  .dt-clr{font-size:1.15em;font-weight:700;-webkit-text-stroke:.25mm #000;}
+  .dt-acc-title{text-align:center;margin:3mm 0 2mm;}
+  .dt-acc-title span{display:inline-block;border:.5mm solid #000;padding:.8mm 10mm;font-size:13pt;font-weight:700;}
+  .dt-acc-h{font-size:12.5pt;font-weight:700;margin:2mm 0 1mm;}
+  .dt-acc-h.dk{display:inline-block;background:#333 !important;color:#fff !important;padding:.4mm 3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .dt-rb{display:flex;border-top:.4mm solid #000;border-right:.4mm solid #000;margin:1mm 0;}
+  .dt-rbc{flex:1 1 0;min-height:9mm;border-left:.4mm solid #000;border-bottom:.4mm solid #000;text-align:center;direction:ltr;padding:1mm;font-size:12pt;}
+  .dt-qt{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;}
+  .dt-qtl{flex:1 1 0;min-height:5.2mm;max-height:9mm;border-bottom:.35mm dotted #000;padding:0 2mm;font-size:12pt;font-weight:500;overflow:hidden;white-space:nowrap;}
+  .dt-sheet .dt-sig{margin-top:2mm;}
+  .dt-sheet{padding:7mm 14mm !important;}
+  .dt-row{min-height:5.6mm !important;margin:.3mm 0 !important;}
+  .dt-bism{margin-bottom:1mm !important;}.dt-title{margin-bottom:1mm !important;}
+  .dt-head{margin:1.2mm 0 .5mm !important;}
+  .dt-f{min-height:4.8mm !important;}
+  #formtype-amaratAudit .am-lfd-row .print-text{display:block !important;width:100% !important;}
+  #formtype-amaratAudit .footerline label{font-size:12.5pt !important;color:#000 !important;font-weight:700 !important;-webkit-text-stroke:.12mm #000;}
+  #formtype-amaratAudit .footerline .print-text{font-size:12.5pt !important;}
+}
+</style>
+
+<style id="apOnePageCss">
+/* انسپکٹر رپورٹ: پورا فارم (دستخط سمیت) ہمیشہ ایک ہی صفحے پر */
+@media print{
+  body.ap-printing #auditPrintSheet{position:fixed !important;top:0 !important;left:0 !important;right:auto !important;width:100vw !important;height:calc(100vh - 0.4mm) !important;max-height:calc(100vh - 0.4mm) !important;margin:0 !important;overflow:hidden !important;break-inside:avoid !important;page-break-inside:avoid !important;break-after:avoid !important;z-index:99999;}
+  body.ap-printing{overflow:hidden !important;height:auto !important;}
+  body.ap-printing #auditPrintSheet .ap-box2{min-height:0;overflow:hidden;}
+  body.ap-printing #auditPrintSheet .ap-sigs,body.ap-printing #auditPrintSheet .ap-phones{flex:0 0 auto;}
+}
+</style>
+
+<style id="amNotesCss">
+#formtype-amaratAudit .am-nl{font-weight:700;font-size:19px;margin:10px 0 2px;color:#7a1f1f;font-family:var(--amf);}
+@media print{
+  #formtype-amaratAudit .am-nl{font-size:14.5pt;color:#000;margin:2mm 0 0;}
+  #formtype-amaratAudit .am-notes:not(:has(.am-tl-row .print-text:not(:empty))){display:none !important;}
 }
 </style>
 </body>
