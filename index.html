@@ -2444,7 +2444,7 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
           <div class="sectionbox" id="sec-localfund">
             <span class="tag"><span class="ur">مقامی فنڈ / لوکل فنڈ</span><span class="en">Local Fund</span></span>
             <div class="lfgrid">
-<div class="fitem lf-a"><label><span class="ur">کل بقایا 30 جون، سنہ</span></label><div class="lf-pair"><input type="text" id="c_balance30JuneYear" placeholder="سنہ" class="lf-yr"><input type="number" step="0.01" id="c_balance30June" oninput="recalcLocalFund()" placeholder="رقم"></div></div>
+<div class="fitem lf-a"><select id="c_balType" onchange="balTypeSync()" style="font:inherit;width:100%;padding:4px 8px;border-radius:8px;margin-bottom:4px"><option value="">کل بقایا 30 جون، سنہ</option><option value="prev">گزشتہ معائنہ بقایا</option></select><div class="lf-pair"><input type="text" id="c_balance30JuneYear" placeholder="سنہ" class="lf-yr"><input type="number" step="0.01" id="c_balance30June" oninput="recalcLocalFund()" placeholder="رقم"></div></div>
 <div class="fitem lf-b"><label><span class="ur">وصولی جولائی تا تاریخ معائنہ</span></label><div class="lf-pair"><input type="date" id="c_collectionJulyDate" class="lf-dt"><input type="number" step="0.01" id="c_collectionJuly" oninput="recalcLocalFund()" placeholder="رقم"></div></div>
 <div class="fitem lf-c"><label><span class="ur">کل میزان آمد (خودکار)</span></label><input type="text" id="c_totalIncome" readonly></div>
 <div class="fitem lf-d"><label><span class="ur">کل میزان خرچ</span></label><input type="number" step="0.01" id="c_totalExpense"></div>
@@ -2704,8 +2704,12 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
 <div class="sectionbox am-sb">
 <div class="am-h">مقامی حسابات (لوکل فنڈ)</div>
 <p class="am-p">مقامی حسابات کا آڈٹ کیا گیا ۔ بلز اخراجات کیش بک اور کھاتہ اخراجات چیک کئے گئے جس کی تفصیل حسب ذیل ہے۔</p>
+<div class="am-tl" id="am_tl_local"></div>
+<div class="addrow-bar"><button type="button" onclick="amTlAdd('am_tl_local')"><span class="ur">+ تحریر شامل کریں</span><span class="en">+ Add Line</span></button></div>
 <div class="am-h">مد وار لوکل فنڈ</div>
 <p class="am-p">لوکل فنڈ کی آمد و خرچ کا گوشوارہ حسب ذیل ہے۔</p>
+<div class="am-tl" id="am_tl_madwar"></div>
+<div class="addrow-bar"><button type="button" onclick="amTlAdd('am_tl_madwar')"><span class="ur">+ تحریر شامل کریں</span><span class="en">+ Add Line</span></button></div>
 </div>
 
 <div class="sectionbox am-sb">
@@ -2723,8 +2727,12 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
 <div class="sectionbox am-sb">
 <div class="am-h">حسابات محاسب</div>
 <p class="am-p">محاسب کے دیگر حسابات چیک کئے گئے ۔ کیش بک سے آمد و خرچ مقامی کا آڈٹ کیا گیا ۔</p>
+<div class="am-tl" id="am_tl_muhasib"></div>
+<div class="addrow-bar"><button type="button" onclick="amTlAdd('am_tl_muhasib')"><span class="ur">+ تحریر شامل کریں</span><span class="en">+ Add Line</span></button></div>
 <div class="am-h">بلز اخراجات</div>
 <p class="am-p">بلز اخراجات چیک کیے گئے اور کیش بک کے ساتھ ان کا موازنہ کیا گیا ۔</p>
+<div class="am-tl" id="am_tl_bills"></div>
+<div class="addrow-bar"><button type="button" onclick="amTlAdd('am_tl_bills')"><span class="ur">+ تحریر شامل کریں</span><span class="en">+ Add Line</span></button></div>
 </div>
 
 <div class="sectionbox am-sb">
@@ -2807,7 +2815,7 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
 <div class="addrow-bar"><button type="button" onclick="amTlAdd('am_tl_rbook')"><span class="ur">+ تحریر شامل کریں</span><span class="en">+ Add Line</span></button></div>
 </div>
           <div class="footerline">
-            <div class="fitem"><label><span class="ur">دستخط امیر معہ تاریخ</span><span class="en">Ameer's Sign & Date</span></label><input type="text" id="am_ameerSignDate"></div>
+            <div class="am-sigcol"><div class="fitem"><label><span class="ur">دستخط امیر معہ تاریخ</span><span class="en">Ameer's Sign & Date</span></label><input type="text" id="am_ameerSignDate"></div><div class="fitem"><label><span class="ur">دستخط محاسب</span><span class="en">Auditor's Sign</span></label><input type="text" id="am_muhasibSign"></div></div>
             <div class="am-sigcol"><div class="fitem"><label><span class="ur">دستخط سیکرٹری مال معہ تاریخ</span><span class="en">Finance Secretary's Sign & Date</span></label><input type="text" id="am_secSignDate"></div>
             <div class="fitem"><label><span class="ur">دستخط امین</span><span class="en">Ameen's Sign</span></label><input type="text" id="am_aminSign"></div></div>
             <div class="fitem"><label><span class="ur">دستخط انسپکٹر مال آمد معہ تاریخ</span><span class="en">Finance Inspector's Sign & Date</span></label><input type="text" id="am_inspSignDate"></div>
@@ -3834,7 +3842,7 @@ document.getElementById('c_totalExpense').addEventListener('input', recalcLocalF
 const AMARAT_SUMMARY_LABELS = ['چندہ عام','حصہ آمد','جلسہ سالانہ','دیگر مدات'];
 const AMARAT_DETAIL_LABELS = [
   'تزکیہ اموال','حصہ آمد','چندہ عام','جلسہ سالانہ','امانت تربیت','حصہ جائیداد','اعلان وصیت','شرط اول','تحریکِ جدید','وقفِ جدید','دفتر اطفال',
-  'نگر پارکر','کفالتِ یکصد یتامی','صدقہ','دارالضیافت','بیوت الحمد','نذرانہ حضور','امدادِ مریضان','امدادِ طلباء',
+  'نگر پارکر','کفالتِ یکصد یتامی','صدقہ','دارالضیافت','بیوت الحمد','فضل عمر ہسپتال','طاہر ہارٹ','امدادِ مریضان','امدادِ طلباء',
   'مریم شادی فنڈ','سیدنا بلال فنڈ','صدقہ بکرا','امدادِ گندم','اشاعتِ اسلام','انسانی ہمدردی','فطرانہ','عید فنڈ','قیام مرکز'
 ];
 /* ===== امارت آڈٹ: رسید بکس کے خانے ===== */
@@ -3850,7 +3858,7 @@ document.addEventListener('input',function(e){const t=e.target;if(!t||!t.id)retu
   if(t.dataset&&t.dataset.follow){const src=document.getElementById(t.dataset.follow);t.dataset.t=(t.value!==''&&src&&t.value!==src.value)?'1':'';}
 });
 function amFollowFix(){document.querySelectorAll('[data-follow]').forEach(el=>{const sr=document.getElementById(el.dataset.follow);if(!sr)return;if(el.value==='')el.value=sr.value;el.dataset.t=(el.value!==''&&el.value!==sr.value)?'1':'';});}
-const AM_FIELDS=['am_secSignDate','am_aminSign','am_dYear','am_dAmarat','am_mlYear','am_moYear','am_lfYear','am_qYear','am_qPayYear','am_qPayMonth'];
+const AM_FIELDS=['am_secSignDate','am_aminSign','am_muhasibSign','am_dYear','am_dAmarat','am_mlYear','am_moYear','am_lfYear','am_qYear','am_qPayYear','am_qPayMonth'];
 const AM_GEN={
  amKhata:{tbl:'#tbl_amKhata',def:7,row:()=>'<tr><td class="srno">1</td><td><input type="text" class="am6-madd"></td><td><input type="number" step="0.01" class="am6-raqam" oninput="amGenCalc(\'amKhata\')"></td><td class="delcol"><button type="button" class="rowdel" onclick="amGenDel(this,\'amKhata\')" title="حذف کریں">×</button></td></tr>'},
  amQarz:{tbl:'#tbl_amQarz',def:5,row:()=>'<tr><td><input type="text" class="am7-naam"></td><td><input type="number" step="0.01" class="am7-qarz" oninput="amGenCalc(\'amQarz\')"></td><td><input type="number" step="0.01" class="am7-ada" oninput="amGenCalc(\'amQarz\')"></td><td><input type="text" class="am7-baqaya" readonly tabindex="-1"></td><td class="delcol"><button type="button" class="rowdel" onclick="amGenDel(this,\'amQarz\')" title="حذف کریں">×</button></td></tr>'}
@@ -3883,20 +3891,20 @@ function dRbSet(arr){const b=document.getElementById('d_rb');if(b)b.innerHTML=(A
 function dRbAdd(){const b=document.getElementById('d_rb');b.insertAdjacentHTML('beforeend',dRbCell(''));b.lastElementChild.querySelector('input').focus();if(typeof setDirty==='function')setDirty(true);}
 function dRbGet(){return [...document.querySelectorAll('#d_rb .d-rb-in')].map(i=>i.value);}
 function dQtRow(v){return '<div class="d-qt-row"><input type="text" class="d-qt-in" value="'+escapeHtml(v||'')+'"><button type="button" class="rowdel" onclick="dListDel(this,\'.d-qt-row\')" title="حذف کریں">×</button></div>';}
-function dQtSet(arr){const b=document.getElementById('d_qt_list');if(b)b.innerHTML=(Array.isArray(arr)?arr:['','','','','','']).map(dQtRow).join('');}
+function dQtSet(arr){const b=document.getElementById('d_qt_list');if(b)b.innerHTML=(Array.isArray(arr)&&arr.some(x=>String(x||'').trim())?arr:['','']).map(dQtRow).join('');}
 function dQtAdd(){const b=document.getElementById('d_qt_list');b.insertAdjacentHTML('beforeend',dQtRow(''));b.lastElementChild.querySelector('input').focus();if(typeof setDirty==='function')setDirty(true);}
 function dQtGet(){return [...document.querySelectorAll('#d_qt_list .d-qt-in')].map(i=>i.value);}
 function dListDel(x,sel){x.closest(sel).remove();if(typeof setDirty==='function')setDirty(true);}
 document.addEventListener('DOMContentLoaded',function(){dAdvSet();dRbSet();dQtSet();});
 if(document.readyState!=='loading'){dAdvSet();dRbSet();dQtSet();}
-const AM_TL_DEF={am_tl_dnote:[],am_tl_stock:['سٹاک رجسٹر چیک کیا گیا ۔'],am_tl_prop:['رجسٹر جائیداد چیک کیا گیا ۔'],am_tl_rbook:['']};
+const AM_TL_DEF={am_tl_local:[],am_tl_madwar:[],am_tl_muhasib:[],am_tl_bills:[],am_tl_dnote:[],am_tl_stock:['سٹاک رجسٹر چیک کیا گیا ۔'],am_tl_prop:['رجسٹر جائیداد چیک کیا گیا ۔'],am_tl_rbook:['']};
 function amTlRow(v){return '<div class="am-tl-row"><input type="text" class="am-tl-in" value="'+escapeHtml(v||'')+'" placeholder="تحریر درج کریں"><button type="button" class="rowdel" onclick="amTlDel(this)" title="حذف کریں">×</button></div>';}
 function amTlSet(id,arr){const b=document.getElementById(id);if(b)b.innerHTML=(Array.isArray(arr)?arr:AM_TL_DEF[id]).map(amTlRow).join('');}
 function amTlAdd(id){const b=document.getElementById(id);b.insertAdjacentHTML('beforeend',amTlRow(''));b.lastElementChild.querySelector('input').focus();if(typeof setDirty==='function')setDirty(true);}
 function amTlDel(x){x.closest('.am-tl-row').remove();if(typeof setDirty==='function')setDirty(true);}
 function amTlGet(id){return [...document.querySelectorAll('#'+id+' .am-tl-in')].map(i=>i.value);}
-function amExtraCollect(){const o={};AM_FIELDS.forEach(id=>{o[id.replace('am_','')]=val(id);});o.khataRows=collectAccountTable('#tbl_amKhata');o.qarzRows=collectAccountTable('#tbl_amQarz');o.tlStock=amTlGet('am_tl_stock');o.tlProp=amTlGet('am_tl_prop');o.tlRbook=amTlGet('am_tl_rbook');o.tlDnote=amTlGet('am_tl_dnote');return o;}
-function amExtraFill(am){am=am||{};AM_FIELDS.forEach(id=>setVal(id,am[id.replace('am_','')]));amGenBuild('amKhata',am.khataRows);amGenBuild('amQarz',am.qarzRows);amTlSet('am_tl_stock',am.tlStock);amTlSet('am_tl_prop',am.tlProp);amTlSet('am_tl_rbook',am.tlRbook);amTlSet('am_tl_dnote',am.tlDnote);amFollowFix();}
+function amExtraCollect(){const o={};AM_FIELDS.forEach(id=>{o[id.replace('am_','')]=val(id);});o.khataRows=collectAccountTable('#tbl_amKhata');o.qarzRows=collectAccountTable('#tbl_amQarz');o.tlStock=amTlGet('am_tl_stock');o.tlProp=amTlGet('am_tl_prop');o.tlRbook=amTlGet('am_tl_rbook');o['am_tl_local']=amTlGet('am_tl_local');o['am_tl_madwar']=amTlGet('am_tl_madwar');o['am_tl_muhasib']=amTlGet('am_tl_muhasib');o['am_tl_bills']=amTlGet('am_tl_bills');o.tlDnote=amTlGet('am_tl_dnote');return o;}
+function amExtraFill(am){am=am||{};amTlSet('am_tl_local',am['am_tl_local']);amTlSet('am_tl_madwar',am['am_tl_madwar']);amTlSet('am_tl_muhasib',am['am_tl_muhasib']);amTlSet('am_tl_bills',am['am_tl_bills']);AM_FIELDS.forEach(id=>setVal(id,am[id.replace('am_','')]));amGenBuild('amKhata',am.khataRows);amGenBuild('amQarz',am.qarzRows);amTlSet('am_tl_stock',am.tlStock);amTlSet('am_tl_prop',am.tlProp);amTlSet('am_tl_rbook',am.tlRbook);amTlSet('am_tl_dnote',am.tlDnote);amFollowFix();}
 function amDmy(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?(+m[3])+'-'+(+m[2])+'-'+m[1]:(v||'');}
 function amFrontCollect(){return{title:val('am_title'),periodTo:val('am_periodTo'),dFrom:val('am_dFrom'),cYear:val('am_cYear'),sYear:val('am_sYear'),rbAmin:amRbGet('am_rb_amin'),rbSadr:amRbGet('am_rb_sadr')};}
 function amFrontFill(am){am=am||{};setVal('am_title',am.title);setVal('am_periodTo',am.periodTo);setVal('am_dFrom',am.dFrom);setVal('am_cYear',am.cYear);setVal('am_sYear',am.sYear);
@@ -3924,7 +3932,7 @@ function buildAmaratTables(){
   buildAmaratMonthlyTable();
   buildAmaratLocalHeadsTable();
   buildAmaratActionRows();
-  amRbSet('am_rb_amin'); amRbSet('am_rb_sadr'); amGenBuild('amKhata'); amGenBuild('amQarz'); amTlSet('am_tl_stock'); amTlSet('am_tl_prop'); amTlSet('am_tl_rbook'); amTlSet('am_tl_dnote');
+  amRbSet('am_rb_amin'); amRbSet('am_rb_sadr'); amGenBuild('amKhata'); amGenBuild('amQarz'); amTlSet('am_tl_stock'); amTlSet('am_tl_prop'); amTlSet('am_tl_rbook'); amTlSet('am_tl_dnote'); amTlSet('am_tl_local'); amTlSet('am_tl_madwar'); amTlSet('am_tl_muhasib'); amTlSet('am_tl_bills');
   recalcAmaratSummary(); recalcAmaratDetail(); recalcAmaratMonthly(); recalcAmaratLocalHeads();
 }
 function amaratDetailRowTemplate(){
@@ -4481,7 +4489,7 @@ function collectFormDataCore(){
         currentYearFrom: val('b_currentYearFrom'), currentYearTo: val('b_currentYearTo'), currentYearRows: collectAccountTable('#tbl_currentYear')
       },
       localFund: {
-        balance30June: val('c_balance30June'), balance30JuneYear: val('c_balance30JuneYear'),
+        balType: val('c_balType'), balance30June: val('c_balance30June'), balance30JuneYear: val('c_balance30JuneYear'),
         collectionJuly: val('c_collectionJuly'), collectionJulyDate: val('c_collectionJulyDate'),
         totalIncome: val('c_totalIncome'), totalExpense: val('c_totalExpense'), balance: val('c_balance'),
         howSafe: val('c_howSafe'), otherDonations: val('c_otherDonations'), personalUse: val('c_personalUse'),
@@ -4647,7 +4655,7 @@ function fillFormDataCore(data){
     recalcCurrentYear();
 
     const lf = data.localFund||{};
-    setVal('c_balance30June',lf.balance30June); setVal('c_balance30JuneYear',lf.balance30JuneYear);
+    setVal('c_balType',lf.balType||''); setVal('c_balance30June',lf.balance30June); balTypeSync(); setVal('c_balance30JuneYear',lf.balance30JuneYear);
     setVal('c_collectionJuly',lf.collectionJuly); setVal('c_collectionJulyDate',lf.collectionJulyDate);
     setVal('c_totalExpense',lf.totalExpense);
     setVal('c_howSafe',lf.howSafe); setVal('c_otherDonations',lf.otherDonations); setVal('c_personalUse',lf.personalUse);
@@ -4757,7 +4765,7 @@ function newFormCore(){
     ['a_inspName','a_jamaat','a_chandaCount','a_zila','a_arrival','a_departure','a_sadarName','a_sadarPhone','a_secName','a_secPhone',
      'a_finishedBooks','a_currentBooks','a_reportSent','a_listPrepared','a_stockChecked','a_propertyChecked','a_otherNotes',
      'b_inspName','b_jamaat','b_zila','b_lastJuneYear','b_currentYearFrom','b_currentYearTo',
-     'c_balance30June','c_balance30JuneYear','c_collectionJuly','c_collectionJulyDate','c_totalIncome','c_totalExpense','c_balance','c_howSafe','c_otherDonations','c_personalUse',
+     'c_balType','c_balance30June','c_balance30JuneYear','c_collectionJuly','c_collectionJulyDate','c_totalIncome','c_totalExpense','c_balance','c_howSafe','c_otherDonations','c_personalUse',
      'c_inspSignDate','c_sadarSignDate','c_secSignDate','c_phone1','c_phone2','c_phone3'
     ].forEach(id=>setVal(id,''));
     buildMiniTables();
@@ -4765,7 +4773,7 @@ function newFormCore(){
     recalcLocalFund();
   } else if(currentFormType==='amaratAudit'){
     ['am_amaratName','am_julyYear','am_toDate','am_title','am_periodTo','am_dFrom','am_cYear','am_sYear','am_detJulyYear','am_detToDate','am_dYear','am_dAmarat','am_mlYear','am_moYear','am_lfYear','am_qYear','am_qPayYear','am_qPayMonth',
-     'am_lf_prevSavings','am_lf_julyDate','am_lf_detail','am_ameerSignDate','am_secSignDate','am_aminSign','am_inspSignDate'
+     'am_lf_prevSavings','am_lf_julyDate','am_lf_detail','am_ameerSignDate','am_secSignDate','am_aminSign','am_muhasibSign','am_inspSignDate'
     ].forEach(id=>setVal(id,'')); fillAmaratLfExtra([]); amLfdSet([]);
     buildAmaratTables();
     recalcAmaratSummary();
@@ -5237,7 +5245,7 @@ document.addEventListener('focusin', e=>{
 /* ---------- signatures ---------- */
 const SIG_FIELDS = ['ft1_secSign','ft1_ameerSign','ft1_inspSign','ft2_secSign','ft2_ameerSign','ft2_inspSign',
   'c_inspSignDate','c_sadarSignDate','c_secSignDate','s_travelerSign','s_receivedSign','s_advanceSign',
-  'd_ameerSignDate','d_inspSignDate','am_ameerSignDate','am_secSignDate','am_aminSign','am_inspSignDate','b3_secSign','b3_sadarSign','b3_inspSign'];
+  'd_ameerSignDate','d_inspSignDate','am_ameerSignDate','am_secSignDate','am_aminSign','am_muhasibSign','am_inspSignDate','b3_secSign','b3_sadarSign','b3_inspSign'];
 const SIG_EXTRA = [ {key:'dk_sign', anchor:'dk_name'}, {key:'gd_sign', anchor:'gd_name'} ];
 let SIGS = {};
 const sigState = {key:null, cv:null, ctx:null, drawing:false, hasInk:false, last:null, mid:null, dpr:1};
@@ -6031,6 +6039,7 @@ function apTable(sel, pre, withHead, withTotal){
   }
   return '<table class="ap-tbl">' + (withHead ? '<thead><tr>' + heads.map(h=>'<th>' + h + '</th>').join('') + '</tr></thead>' : '') + '<tbody>' + body + foot + '</tbody></table>';
 }
+function balTypeSync(){ const s=document.getElementById('c_balType'), y=document.getElementById('c_balance30JuneYear'); if(s&&y) y.style.display=s.value==='prev'?'none':''; }
 function buildAuditPrintSheet(){
   if(currentFormType !== 'auditaccount') return;
   removeAuditPrintSheet();
@@ -6063,7 +6072,7 @@ function buildAuditPrintSheet(){
     '<div class="ap-row ap-tagrow"><span class="ap-tag">مقامی فنڈ / لوکل فنڈ</span><span class="ap-note">(بقیہ تفصیل الگ کاغذ پر لکھیں)</span></div>' +
     '<div class="ap-lf">' +
       '<div class="ap-lcol ap-lr">' +
-        '<div class="ap-row">' + apL('کل بقایا 30 جون سنہ', 'lw') + apF(apYearRaw(v('c_balance30JuneYear')), 'fx yr') + apL('ء', 'yrs') + apF(v('c_balance30June')) + '</div>' +
+        '<div class="ap-row">' + (v('c_balType')==='prev' ? apL('گزشتہ معائنہ بقایا', 'lw') + '<span class="ap-sp"></span>' : apL('کل بقایا 30 جون سنہ', 'lw') + apF(apYearRaw(v('c_balance30JuneYear')), 'fx yr') + apL('ء', 'yrs')) + apF(v('c_balance30June')) + '</div>' +
         '<div class="ap-row">' + apL('وصولی جولائی تا تاریخ معائنہ', 'lw') + apF(apDateShort(v('c_collectionJulyDate')), 'fx') + apF(v('c_collectionJuly')) + '</div>' +
         '<div class="ap-row">' + apL('کل میزان آمد :', 'lw') + '<span class="ap-sp"></span>' + apF(apNZ(v('c_totalIncome'))) + '</div>' +
         '<div class="ap-row">' + apL('کل میزان خرچ :', 'lw') + '<span class="ap-sp"></span>' + apF(apNZ(v('c_totalExpense'))) + '</div>' +
@@ -6544,8 +6553,11 @@ function doPrint(blank){
       window.PRINT_BLANK = false;
       return;
     }
-    window.print();
+    enterPrintMode();
+    const imgs=[...document.querySelectorAll('#view-form img[src^="data:"]')].map(i=>i.decode?i.decode().catch(()=>{}):0);
+    Promise.race([Promise.all(imgs),new Promise(z=>setTimeout(z,1500))]).then(()=>setTimeout(()=>window.print(),100));
   }catch(e){
+    exitPrintMode();
     showToast('پرنٹ شروع نہیں ہو سکا۔ فائل کو Chrome براؤزر میں کھول کر دوبارہ کوشش کریں۔');
     window.PRINT_BLANK = false;
   }
@@ -6858,7 +6870,7 @@ function dtAdvRows(){
   return arr.map((t,i)=>'<div class="dt-row"><span class="dt-l">'+(i===0?'۹۔ پیشگی اور قرض کی اسم وار تفصیل':'')+'</span><span class="dt-f">'+escapeHtml(String(t||'').trim())+'</span></div>').join('');
 }
 function dtAccHtml(){
-  const blank=!!window.PRINT_BLANK, rb=blank?['','','','','']:dRbGet(), qt=blank?['','','','','','']:dQtGet();
+  const blank=!!window.PRINT_BLANK, rb=blank?['','','','','']:dRbGet(), qt=blank?['','']:dQtGet();
   return '<div class="dt-acc-title"><span>ضلعی حسابات (سیکرٹری مال ضلع)</span></div>'+
     '<div class="dt-acc-h">چیک شدہ رسید بکس امین:</div>'+
     (rb.length?'<div class="dt-rb">'+rb.map(x=>'<div class="dt-rbc">'+escapeHtml(String(x||'').trim())+'</div>').join('')+'</div>':'')+
@@ -8335,7 +8347,24 @@ function exportFormExcel(){
 }
 #view-form #formtype-gendarkhwast .dk-addr-row .dk-addr::placeholder{color:#e9c9c9 !important;-webkit-text-fill-color:#e9c9c9;}
 /* نیچے کی پٹیاں ٹاسک بار کے پیچھے نہ چھپیں: سکرین پر نیچے اضافی جگہ */
-@media screen and (min-width:900px){ #view-form{padding-bottom:38vh !important;} }
+@media screen and (min-width:900px){ #view-form{padding-bottom:40px !important;} }
+</style>
+
+<style id="v-dec26">
+#formtype-district .d-acc-h.dk{background:#ececec !important;color:#222 !important;}
+@media print{ .dt-acc-h.dk{display:block !important;width:fit-content !important;align-self:flex-start !important;background:#e4e4e4 !important;color:#000 !important;} }
+@media screen{
+#view-form #tbl_amKhata thead th:nth-child(1){background:#f0ecde !important;color:#3a2a10;} #view-form #tbl_amKhata tbody td:nth-child(1){background:#faf8f2 !important;}
+#view-form #tbl_amKhata thead th:nth-child(2){background:#dfeaf8 !important;color:#3a2a10;} #view-form #tbl_amKhata tbody td:nth-child(2){background:#f4f8fd !important;}
+#view-form #tbl_amKhata thead th:nth-child(3){background:#eae0f6 !important;color:#3a2a10;} #view-form #tbl_amKhata tbody td:nth-child(3){background:#f8f4fc !important;}
+#view-form #tbl_amKhata tfoot td{background:#f3efe4 !important;}
+#view-form #tbl_amQarz thead th:nth-child(1){background:#f0ecde !important;color:#3a2a10;} #view-form #tbl_amQarz tbody td:nth-child(1){background:#faf8f2 !important;}
+#view-form #tbl_amQarz thead th:nth-child(2){background:#dfeaf8 !important;color:#3a2a10;} #view-form #tbl_amQarz tbody td:nth-child(2){background:#f4f8fd !important;}
+#view-form #tbl_amQarz thead th:nth-child(3){background:#eae0f6 !important;color:#3a2a10;} #view-form #tbl_amQarz tbody td:nth-child(3){background:#f8f4fc !important;}
+#view-form #tbl_amQarz thead th:nth-child(4){background:#d8f0e3 !important;color:#3a2a10;} #view-form #tbl_amQarz tbody td:nth-child(4){background:#f2faf6 !important;}
+#view-form #tbl_amQarz tfoot td{background:#f3efe4 !important;}
+#topbar h1{word-spacing:.25em;letter-spacing:0 !important;}
+}
 </style>
 <script id="fix-scroll-into-view">
 (function(){
