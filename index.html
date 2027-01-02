@@ -2434,7 +2434,7 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
             </div>
             <div class="tblwrap">
               <table class="mini" id="tbl_currentYear">
-                <thead><tr><th><span class="ur">نام مد</span><span class="en">Item</span></th><th><span class="ur">کل وصولی</span><span class="en">Total Collected</span></th><th><span class="ur">ترسیل</span><span class="en">Remitted</span></th><th><span class="ur">بقایا/قابل ترسیل</span><span class="en">Balance/Remittable</span></th><th><span class="ur">آخری کوپن معہ تاریخ</span><span class="en">Last Coupon w/ Date</span></th></tr></thead>
+                <thead><tr><th><span class="ur">نام مد</span><span class="en">Item</span></th><th><span class="ur">کل وصولی</span><span class="en">Total Collected</span></th><th><span class="ur">ترسیل</span><span class="en">Remitted</span></th><th><span class="ur">بقایا/قابل ترسیل</span><span class="en">Balance/Remittable</span></th><th><span class="ur">آخری رقم معہ کوپن نمبر</span><span class="en">Last Coupon w/ Date</span></th></tr></thead>
                 <tbody></tbody>
                 <tfoot><tr><td class="lbl"><span class="ur">میزان</span><span class="en">Total</span></td><td id="cy_total_collect"></td><td id="cy_total_forward"></td><td id="cy_total_balance"></td><td></td></tr></tfoot>
               </table>
@@ -2459,15 +2459,15 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
             <div class="footerline sigcols">
               <div class="sigcol">
                 <div class="fitem"><label><span class="ur">دستخط انسپکٹر مع تاریخ</span><span class="en">Inspector's Sign & Date</span></label><input type="text" id="c_inspSignDate"></div>
-                <div class="fitem phonebox"><label><span class="ur">📞 فون نمبر — انسپکٹر مال</span><span class="en">📞 Phone — Inspector</span></label><input type="tel" inputmode="tel" id="c_phone1" placeholder="03XX-XXXXXXX"></div>
+                <div class="fitem phonebox"><label><span class="ur">📞 فون نمبر — انسپکٹر مال</span><span class="en">📞 Phone — Inspector</span></label><input type="tel" inputmode="tel" id="c_phone1" placeholder="03008460941"></div>
               </div>
               <div class="sigcol">
                 <div class="fitem"><label><span class="ur">دستخط صدر جماعت مع تاریخ</span><span class="en">President's Sign & Date</span></label><input type="text" id="c_sadarSignDate"></div>
-                <div class="fitem phonebox"><label><span class="ur">📞 فون نمبر — صدر جماعت</span><span class="en">📞 Phone — President</span></label><input type="tel" inputmode="tel" id="c_phone2" placeholder="03XX-XXXXXXX"></div>
+                <div class="fitem phonebox"><label><span class="ur">📞 فون نمبر — صدر جماعت</span><span class="en">📞 Phone — President</span></label><input type="tel" inputmode="tel" id="c_phone2" placeholder="03008460941"></div>
               </div>
               <div class="sigcol">
                 <div class="fitem"><label><span class="ur">دستخط سیکرٹری مال مع تاریخ</span><span class="en">Fin. Sec. Sign & Date</span></label><input type="text" id="c_secSignDate"></div>
-                <div class="fitem phonebox"><label><span class="ur">📞 فون نمبر — سیکرٹری مال</span><span class="en">📞 Phone — Fin. Sec.</span></label><input type="tel" inputmode="tel" id="c_phone3" placeholder="03XX-XXXXXXX"></div>
+                <div class="fitem phonebox"><label><span class="ur">📞 فون نمبر — سیکرٹری مال</span><span class="en">📞 Phone — Fin. Sec.</span></label><input type="tel" inputmode="tel" id="c_phone3" placeholder="03008460941"></div>
               </div>
             </div>
           </div>
@@ -2796,7 +2796,7 @@ body.is-dirty #recStatusLine::after{content:"  ● غیر محفوظ تبدیل�
 <div class="tblwrap"><table class="mini" id="tbl_amQarz">
 <thead><tr><th><span class="ur">نام</span><span class="en">Name</span></th><th><span class="ur">قرضہ</span><span class="en">Loan</span></th><th class="am-qh">ادائیگی سال <input type="text" id="am_qPayYear" class="am-in am-w0"> <input type="text" id="am_qPayMonth" class="am-in am-w0"> ماہ تک</th><th><span class="ur">بقایا رقم</span><span class="en">Balance</span></th></tr></thead><tbody></tbody>
 <tfoot><tr><td class="lbl"><span class="ur">میزان</span><span class="en">Total</span></td><td id="am7_sum_qarz"></td><td id="am7_sum_ada"></td><td id="am7_sum_baqaya"></td></tr></tfoot></table></div>
-<div class="addrow-bar"><button type="button" onclick="amGenAdd('amQarz')"><span class="ur">+ نام شامل کریں</span><span class="en">Add Row</span></button></div>
+<div class="addrow-bar"><button type="button" onclick="qzCopy()">📋 نام کاپی</button><button type="button" onclick="qzPaste()">📥 نام پیسٹ</button><button type="button" onclick="amGenAdd('amQarz')"><span class="ur">+ نام شامل کریں</span><span class="en">Add Row</span></button></div>
 </div>
 
           <div class="sectionbox am-sb am-tsec">
@@ -3796,7 +3796,7 @@ function buildMiniTables(){
         <td><input type="number" step="0.01" class="cy-collect" oninput="recalcCurrentYear()"></td>
         <td><input type="number" step="0.01" class="cy-forward" oninput="recalcCurrentYear()"></td>
         <td><input type="text" class="cy-balance autocalc" readonly tabindex="-1" placeholder="آٹو"></td>
-        <td><input type="text" class="cy-lastcoupon" placeholder="کوپن نمبر / تاریخ"></td>
+        <td><input type="text" class="cy-lastcoupon" placeholder="رقم / کوپن نمبر"></td>
       </tr>`);
   });
   recalcLastYear(); recalcCurrentYear();
@@ -3842,8 +3842,8 @@ document.getElementById('c_totalExpense').addEventListener('input', recalcLocalF
 const AMARAT_SUMMARY_LABELS = ['چندہ عام','حصہ آمد','جلسہ سالانہ','دیگر مدات'];
 const AMARAT_DETAIL_LABELS = [
   'تزکیہ اموال','حصہ آمد','چندہ عام','جلسہ سالانہ','امانت تربیت','حصہ جائیداد','اعلان وصیت','شرط اول','تحریکِ جدید','وقفِ جدید','دفتر اطفال',
-  'نگر پارکر','کفالتِ یکصد یتامی','صدقہ','دارالضیافت','بیوت الحمد','فضل عمر ہسپتال','طاہر ہارٹ','امدادِ مریضان','امدادِ طلباء',
-  'مریم شادی فنڈ','سیدنا بلال فنڈ','صدقہ بکرا','امدادِ گندم','اشاعتِ اسلام','انسانی ہمدردی','فطرانہ','عید فنڈ','قیام مرکز'
+  'نگر پارکر','کفالتِ یکصد یتامی','صدقہ','فطرانہ','عید فنڈ','امدادِ مریضان','امدادِ طلباء',
+  'مریم شادی فنڈ','سیدنا بلال فنڈ','صدقہ بکرا','امدادِ گندم','اشاعتِ اسلام','انسانی ہمدردی','قیام مرکز','دارالضیافت','بیوت الحمد','فضل عمر ہسپتال','طاہر ہارٹ'
 ];
 /* ===== امارت آڈٹ: رسید بکس کے خانے ===== */
 const AM_RB_DEF={am_rb_amin:2,am_rb_sadr:4};
@@ -3883,7 +3883,7 @@ function amLfdDel(x){x.closest('.am-lfd-row').remove();if(typeof setDirty==='fun
 function amLfdGet(){return [...document.querySelectorAll('#am_lf_dextra .am-lfd-in')].map(i=>i.value);}
 /* ===== آڈٹ رپورٹ ضلع: پیشگی/قرض کی تفصیل، رسید بکس امین، قابل ترسیل رقوم ===== */
 function dAdvRow(v){return '<div class="longline d-adv-row"><input type="text" class="d-adv-in" value="'+escapeHtml(v||'')+'" placeholder="—"><button type="button" class="rowdel" onclick="dListDel(this,\'.d-adv-row\')" title="حذف کریں">×</button></div>';}
-function dAdvSet(arr){const b=document.getElementById('d_adv_list');if(b)b.innerHTML=((Array.isArray(arr)&&arr.length)?arr:['','','']).map(dAdvRow).join('');}
+function dAdvSet(arr){const b=document.getElementById('d_adv_list');if(b)b.innerHTML=((Array.isArray(arr)&&arr.some(x=>String(x||'').trim()))?arr:['']).map(dAdvRow).join('');}
 function dAdvAdd(){const b=document.getElementById('d_adv_list');b.insertAdjacentHTML('beforeend',dAdvRow(''));b.lastElementChild.querySelector('input').focus();if(typeof setDirty==='function')setDirty(true);}
 function dAdvGet(){return [...document.querySelectorAll('#d_adv_list .d-adv-in')].map(i=>i.value);}
 function dRbCell(v){return '<div class="d-rb-cell"><input type="text" class="d-rb-in" dir="ltr" value="'+escapeHtml(v||'')+'"><button type="button" class="rowdel" onclick="dListDel(this,\'.d-rb-cell\')" title="حذف کریں">×</button></div>';}
@@ -3897,7 +3897,7 @@ function dQtGet(){return [...document.querySelectorAll('#d_qt_list .d-qt-in')].m
 function dListDel(x,sel){x.closest(sel).remove();if(typeof setDirty==='function')setDirty(true);}
 document.addEventListener('DOMContentLoaded',function(){dAdvSet();dRbSet();dQtSet();});
 if(document.readyState!=='loading'){dAdvSet();dRbSet();dQtSet();}
-const AM_TL_DEF={am_tl_local:[],am_tl_madwar:[],am_tl_muhasib:[],am_tl_bills:[],am_tl_dnote:[],am_tl_stock:['سٹاک رجسٹر چیک کیا گیا ۔'],am_tl_prop:['رجسٹر جائیداد چیک کیا گیا ۔'],am_tl_rbook:['']};
+const AM_TL_DEF={am_tl_local:[],am_tl_madwar:[],am_tl_muhasib:[],am_tl_bills:[],am_tl_dnote:[],am_tl_stock:['سٹاک رجسٹر چیک کیا گیا ۔'],am_tl_prop:['رجسٹر جائیداد چیک کیا گیا ۔'],am_tl_rbook:['رجسٹر رسید بکس چیک کیا گیا ۔']};
 function amTlRow(v){return '<div class="am-tl-row"><input type="text" class="am-tl-in" value="'+escapeHtml(v||'')+'" placeholder="تحریر درج کریں"><button type="button" class="rowdel" onclick="amTlDel(this)" title="حذف کریں">×</button></div>';}
 function amTlSet(id,arr){const b=document.getElementById(id);if(b)b.innerHTML=(Array.isArray(arr)?arr:AM_TL_DEF[id]).map(amTlRow).join('');}
 function amTlAdd(id){const b=document.getElementById(id);b.insertAdjacentHTML('beforeend',amTlRow(''));b.lastElementChild.querySelector('input').focus();if(typeof setDirty==='function')setDirty(true);}
@@ -4080,7 +4080,7 @@ function buildAmaratLocalHeadsTable(){
   [...tb.children].forEach((tr,i)=>{ tr.querySelector('.am4-madat').value = AMARAT_LOCALHEADS_DEFAULT[i] || ''; });
   renumberAmaratLocalHeads();
 }
-const AMARAT_LOCALHEADS_DEFAULT = ['لوکل فنڈ','گرانٹ مال خرچ','گرانٹ تحریک جدید','گرانٹ وقف جدید','صدقہ مقامی','صدقہ بکرا مقامی'];
+const AMARAT_LOCALHEADS_DEFAULT = ['لوکل فنڈ','گرانٹ مال خرچ','گرانٹ تحریک جدید','گرانٹ وقف جدید','صدقہ مقامی','صدقہ بکرا مقامی','واپسی قرض','قبرستان ہانڈوگجر'];
 function addAmaratLocalHeadRow(){
   document.querySelector('#tbl_amLocalHeads tbody').insertAdjacentHTML('beforeend', amaratLocalHeadRowTemplate());
   renumberAmaratLocalHeads();
@@ -4182,7 +4182,7 @@ const SAFAR_ROWS_DEFAULT = 8;
 function safarRowTemplate(idx){
   return `
     <tr data-idx="${idx}">
-      <td class="name-cell"><input type="text" class="s-name" placeholder="نام / عہدہ"></td>
+      <td class="name-cell"><input type="text" class="s-name" placeholder="نام / عہدہ"><button type="button" class="s-del" onclick="sfDelRow(this)" title="یہ سطر حذف کریں">🗑 حذف</button></td>
       <td><input type="text" class="s-payrate"></td>
       <td><input type="text" class="s-traveldate"></td>
       <td><input type="text" class="s-fromplace"></td>
@@ -8366,6 +8366,66 @@ function exportFormExcel(){
 #topbar h1{word-spacing:.25em;letter-spacing:0 !important;}
 }
 </style>
+<style id="v-jan27">
+.s-del{display:block;margin:2px auto;font:inherit;font-size:11px;color:#b91c1c;background:#fee2e2;border:1px solid #fca5a5;border-radius:6px;cursor:pointer;}
+#optMenu{position:fixed;z-index:600;background:#fff;border:2px solid var(--accent);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);direction:rtl;min-width:200px;overflow:hidden;}
+#optMenu button{display:block;width:100%;text-align:right;font:inherit;font-size:16px;font-weight:700;padding:8px 14px;background:none;border:0;border-bottom:1px solid #eee;cursor:pointer;}
+#optMenu button:hover{background:#fdf1d8;}
+@media print{.s-del,#optMenu{display:none !important;}}
+@media screen and (min-width:900px){
+ #formtype-auditaccount{font-weight:600;}
+ #formtype-auditaccount label,#formtype-auditaccount th,#formtype-auditaccount td.lbl,#formtype-auditaccount .tag{font-weight:700 !important;font-size:16px;color:#2b1a12;}
+ #formtype-auditaccount input,#formtype-auditaccount select,#formtype-auditaccount textarea{font-weight:600;font-size:17px;border-width:1.5px !important;border-color:#b99f6a !important;}
+ #formtype-auditaccount input:focus{background:#fffbe9;border-color:var(--accent) !important;}
+ #formtype-auditaccount .sectionbox{border:2px solid #d8c59a;border-radius:16px;box-shadow:0 4px 14px rgba(90,40,20,.10);}
+ #formtype-auditaccount table td,#formtype-auditaccount table th{border-width:1.5px;border-color:#c9b27e;}
+ #appwrap:has(#view-contacts:not(.hidden)){max-width:none !important;}
+ #view-contacts{padding:6px !important;max-width:none !important;}
+ #view-contacts #ctBox,#ctOverlay #ctBox{max-width:none !important;width:100% !important;min-height:calc(100vh - 20px);}
+ #view-contacts .ct-tbl,#ctOverlay .ct-tbl{width:100%;font-size:18px;}
+}
+</style>
+<script id="v-jan27js">
+function sfDelRow(b){ if(!confirm('یہ سطر حذف کریں؟')) return; b.closest('tr').remove(); try{recalcSafarTotal();}catch(e){} setDirty(true); }
+(function(){
+  const K=['آخری کوپن امین رسید','آخری کوپن ضلعی رسید','آخری کوپن'], M=['غیر موصی','موصی'];
+  const SEL='.ly-lastamt,.cy-lastcoupon,.b3-moosi,.m-moosi';
+  let menu=null;
+  function close(){ if(menu){menu.remove();menu=null;} }
+  function open(inp){
+    close();
+    const moosi=inp.matches('.b3-moosi,.m-moosi');
+    menu=document.createElement('div'); menu.id='optMenu';
+    (moosi?['موصی','غیر موصی']:[K[0],K[2],K[1]]).forEach(t=>{
+      const b=document.createElement('button'); b.type='button'; b.textContent=t;
+      b.onmousedown=e=>e.preventDefault();
+      b.onclick=()=>{ let rest=inp.value; (moosi?M:K).forEach(x=>{rest=rest.replace(x,'');}); rest=rest.trim();
+        inp.value=t+' '+rest; inp.dispatchEvent(new Event('input',{bubbles:true})); close(); inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); };
+      menu.appendChild(b);
+    });
+    document.body.appendChild(menu);
+    const r=inp.getBoundingClientRect(), h=menu.offsetHeight;
+    menu.style.top=(r.bottom+h+50>innerHeight ? r.top-h-2 : r.bottom+2)+'px';
+    menu.style.left=Math.max(4,Math.min(r.left,innerWidth-menu.offsetWidth-4))+'px';
+  }
+  document.addEventListener('click',e=>{ if(e.target.matches&&e.target.matches(SEL)) open(e.target); else if(menu&&!menu.contains(e.target)) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'||e.key==='Tab') close(); });
+  document.addEventListener('input',e=>{ const t=e.target; if(!t.matches) return;
+    if(e.isTrusted&&t.matches(SEL)) close();
+    if(t.matches('#formtype-auditaccount input[type=tel]')){ const v=t.value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^0-9+]/g,''); if(v!==t.value) t.value=v; } });
+  window.addEventListener('scroll',close,{passive:true});
+})();
+function qzNames(){ return [...document.querySelectorAll('#tbl_amQarz .am7-naam')]; }
+function qzCopy(){ const t=qzNames().map(i=>i.value.trim()).filter(Boolean).join('\n'); if(!t){showToast('کاپی کرنے کو کوئی نام نہیں۔');return;} copyTextToClipboard(t); showToast('نام کاپی ہو گئے۔'); }
+function qzFill(t){
+  const a=String(t||'').split(/\r?\n/).map(x=>x.split('\t')[0].trim()).filter(Boolean); if(!a.length) return;
+  a.forEach(n=>{ let c=qzNames().find(i=>!i.value.trim()); if(!c){amGenAdd('amQarz'); c=qzNames().pop();} c.value=n; });
+  setDirty(true); showToast(a.length+' نام شامل ہو گئے۔');
+}
+function qzPaste(){
+  openModalCustom('<h3>نام پیسٹ کریں (ہر سطر میں ایک نام)</h3><textarea id="qzTa" rows="8" style="width:100%;font:inherit"></textarea><div class="addrow-bar"><button type="button" onclick="qzFill(document.getElementById(\'qzTa\').value);closeModalCustom()">شامل کریں</button><button type="button" onclick="closeModalCustom()">منسوخ</button></div>');
+}
+</script>
 <script id="fix-scroll-into-view">
 (function(){
   function bring(el){
